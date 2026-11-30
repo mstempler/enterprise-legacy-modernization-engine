@@ -1,0 +1,3226 @@
+{
+  "frozen_files": 26,
+  "backend": "cobol",
+  "acceptance": {
+    "seconds": 2.471184,
+    "counts": {
+      "passed": 34,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "tests": {
+      "test_acceptance.Acceptance.test_B01_retirement_cancellation": {
+        "status": "passed",
+        "seconds": 0.138558
+      },
+      "test_acceptance.Acceptance.test_B02_version_boundary": {
+        "status": "passed",
+        "seconds": 0.055189
+      },
+      "test_acceptance.Acceptance.test_B03_rollback_abend": {
+        "status": "passed",
+        "seconds": 0.068542
+      },
+      "test_acceptance.Acceptance.test_B04_leap_day": {
+        "status": "passed",
+        "seconds": 0.114587
+      },
+      "test_acceptance.Acceptance.test_B05_ims_retry_current_position": {
+        "status": "passed",
+        "seconds": 0.115122
+      },
+      "test_acceptance.Acceptance.test_B06_invalid_history_key": {
+        "status": "passed",
+        "seconds": 0.046985
+      },
+      "test_acceptance.Acceptance.test_B07_inactive_customer": {
+        "status": "passed",
+        "seconds": 0.05352
+      },
+      "test_acceptance.Acceptance.test_B08_input_and_cursor_reset": {
+        "status": "passed",
+        "seconds": 0.082337
+      },
+      "test_acceptance.Acceptance.test_B09_fetch_error_precedence": {
+        "status": "passed",
+        "seconds": 0.06147
+      },
+      "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor": {
+        "status": "passed",
+        "seconds": 0.069159
+      },
+      "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment": {
+        "status": "passed",
+        "seconds": 0.057795
+      },
+      "test_acceptance.Acceptance.test_C01": {
+        "status": "passed",
+        "seconds": 0.05851
+      },
+      "test_acceptance.Acceptance.test_C02": {
+        "status": "passed",
+        "seconds": 0.045172
+      },
+      "test_acceptance.Acceptance.test_C03": {
+        "status": "passed",
+        "seconds": 0.043579
+      },
+      "test_acceptance.Acceptance.test_C04": {
+        "status": "passed",
+        "seconds": 0.057513
+      },
+      "test_acceptance.Acceptance.test_C05": {
+        "status": "passed",
+        "seconds": 0.04804
+      },
+      "test_acceptance.Acceptance.test_C06": {
+        "status": "passed",
+        "seconds": 0.066977
+      },
+      "test_acceptance.Acceptance.test_C07": {
+        "status": "passed",
+        "seconds": 0.116089
+      },
+      "test_acceptance.Acceptance.test_C08": {
+        "status": "passed",
+        "seconds": 0.054928
+      },
+      "test_acceptance.Acceptance.test_C09": {
+        "status": "passed",
+        "seconds": 0.082419
+      },
+      "test_acceptance.Acceptance.test_C10": {
+        "status": "passed",
+        "seconds": 0.07625
+      },
+      "test_acceptance.Acceptance.test_C11": {
+        "status": "passed",
+        "seconds": 0.082295
+      },
+      "test_acceptance.Acceptance.test_C12": {
+        "status": "passed",
+        "seconds": 0.066559
+      },
+      "test_acceptance.Acceptance.test_C13": {
+        "status": "passed",
+        "seconds": 0.078679
+      },
+      "test_acceptance.Acceptance.test_C14": {
+        "status": "passed",
+        "seconds": 0.088989
+      },
+      "test_acceptance.Acceptance.test_D01": {
+        "status": "passed",
+        "seconds": 0.111042
+      },
+      "test_acceptance.Acceptance.test_D02": {
+        "status": "passed",
+        "seconds": 0.075403
+      },
+      "test_acceptance.Acceptance.test_D03": {
+        "status": "passed",
+        "seconds": 0.063172
+      },
+      "test_acceptance.Acceptance.test_D04": {
+        "status": "passed",
+        "seconds": 0.08623
+      },
+      "test_acceptance.Acceptance.test_D05": {
+        "status": "passed",
+        "seconds": 0.062012
+      },
+      "test_acceptance.Acceptance.test_D06": {
+        "status": "passed",
+        "seconds": 0.064682
+      },
+      "test_acceptance.Acceptance.test_D07": {
+        "status": "passed",
+        "seconds": 0.060323
+      },
+      "test_acceptance.Acceptance.test_D08": {
+        "status": "passed",
+        "seconds": 0.051164
+      },
+      "test_acceptance.Acceptance.test_D09": {
+        "status": "passed",
+        "seconds": 0.066037
+      }
+    }
+  },
+  "traces": [
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550105"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "NO SCREEN DATA RECEIVED. REENTER REQUEST.",
+          "fields": {
+            "customer_id": ""
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "USE ENTER, PF4, PF5, PF6 OR PF3.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "SCREEN CLEARED. ENTER A NEW REQUEST.",
+          "fields": {},
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "READ THIS CUSTOMER BEFORE CHANGING IT.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "",
+          "fields": {},
+          "abend": "",
+          "ended": true
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 999999998,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER UPDATED.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 999999999,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550104",
+          "active_cd": "Y",
+          "row_version": 999999999
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "VERSION LIMIT REACHED. CONTACT SUPPORT.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 999999999,
+          "armed": false
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "",
+          "fields": {},
+          "abend": "CMRB",
+          "ended": true
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-02-29",
+            "business_date": "1988-03-01",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "COLLECTION HISTORY UNAVAILABLE. IMS STATUS AJ",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "COLLECTION HISTORY UNAVAILABLE. IMS STATUS AJ",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "LETTER",
+            "event_outcome": "NOTICE MAILED",
+            "event_note": "First reminder sent",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000002"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "INVALID COLLECTION EVENT KEY.",
+          "fields": {
+            "account_id": "20000002",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "810.01",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-12-01",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 29
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000002",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION HISTORY ROOT FOR ACCOUNT.",
+          "fields": {
+            "account_id": "20000003",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "19.99",
+            "minimum_usd": "19.99",
+            "paid_usd": "19.98",
+            "due_date": "1988-11-30",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "days_late": 30
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000003",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ENTER A NONZERO EIGHT-DIGIT ACCOUNT ID.",
+          "fields": {
+            "account_id": ""
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000004",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "99999999999.99",
+            "minimum_usd": "1000.00",
+            "paid_usd": "10.05",
+            "due_date": "1988-11-01",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "event_date": "1988-11-15",
+            "event_action": "CALL",
+            "event_outcome": "WRONG NUMBER",
+            "event_note": "Phone verification requested",
+            "days_late": 59
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "SELECT AN ACCOUNT BEFORE BROWSING HISTORY.",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "SCREEN CLEARED. ENTER A NEW REQUEST.",
+          "fields": {},
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "DB2 BROWSE FAILED. SQLCODE -000000911",
+          "fields": {
+            "account_id": ""
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000004",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "99999999999.99",
+            "minimum_usd": "1000.00",
+            "paid_usd": "10.05",
+            "due_date": "1988-11-01",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "event_date": "1988-11-15",
+            "event_action": "CALL",
+            "event_outcome": "WRONG NUMBER",
+            "event_note": "Phone verification requested",
+            "days_late": 59
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000005",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "875.00",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-10-31",
+            "business_date": "1988-12-30",
+            "delinquency": "60-89 DAYS LATE",
+            "days_late": 60
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000005",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION HISTORY ROOT FOR ACCOUNT.",
+          "fields": {
+            "account_id": "10001000",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "10001000",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "",
+          "fields": {},
+          "abend": "",
+          "ended": true
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Portland",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 8,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Portland",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550104",
+          "active_cd": "Y",
+          "row_version": 8
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000001",
+          "version": 3,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000001",
+        "result": {
+          "customer_id": "10000001",
+          "full_name": "Nora Ellison",
+          "street": "18 Cedar Lane",
+          "city": "Fairview",
+          "state_cd": "OH",
+          "zip_code": "44022",
+          "phone": "2165550101",
+          "active_cd": "Y",
+          "row_version": 3
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER CREATED.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000008",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": {
+          "customer_id": "10000008",
+          "full_name": "Ada Grant",
+          "street": "12 Oak Road",
+          "city": "Hartford",
+          "state_cd": "CT",
+          "zip_code": "06103",
+          "phone": "8605550108",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000008",
+          "version": 1,
+          "armed": false
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER CREATED.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000008",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER ID ALREADY EXISTS OR WAS RETIRED.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada West",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000008",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": {
+          "customer_id": "10000008",
+          "full_name": "Ada Grant",
+          "street": "12 Oak Road",
+          "city": "Hartford",
+          "state_cd": "CT",
+          "zip_code": "06103",
+          "phone": "8605550108",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER UPDATED.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 8,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550194",
+          "active_cd": "Y",
+          "row_version": 8
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "READ THIS CUSTOMER BEFORE CHANGING IT.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550104",
+          "active_cd": "Y",
+          "row_version": 7
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER UPDATED.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 8,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Portland",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550194",
+          "active_cd": "Y",
+          "row_version": 8
+        }
+      }
+    ],
+    [
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550105"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550105"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER RETIRED. ID CANNOT BE REUSED.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "N",
+          "row_version": 2
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "ACTIVE CUSTOMER NOT FOUND.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER ID ALREADY EXISTS OR WAS RETIRED.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "N",
+          "row_version": 2
+        }
+      }
+    ],
+    [
+      {
+        "operation": "stored",
+        "customer_id": "10000001",
+        "result": {
+          "customer_id": "10000001",
+          "full_name": "Nora Ellison",
+          "street": "18 Cedar Lane",
+          "city": "Fairview",
+          "state_cd": "OH",
+          "zip_code": "44022",
+          "phone": "2165550101",
+          "active_cd": "Y",
+          "row_version": 3
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000001",
+          "version": 3,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000001",
+          "version": 3,
+          "armed": true
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "DELETE BLOCKED: ACCOUNT EXISTS OR REREAD NEEDED.",
+          "fields": {
+            "customer_id": "10000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000001",
+        "result": {
+          "customer_id": "10000001",
+          "full_name": "Nora Ellison",
+          "street": "18 Cedar Lane",
+          "city": "Fairview",
+          "state_cd": "OH",
+          "zip_code": "44022",
+          "phone": "2165550101",
+          "active_cd": "Y",
+          "row_version": 3
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "ENTER A NONZERO EIGHT-DIGIT CUSTOMER ID.",
+          "fields": {
+            "customer_id": "00000000",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "00000000",
+        "result": null
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "NAME, STREET AND CITY ARE REQUIRED.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": null
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "STATE MUST BE TWO UPPERCASE LETTERS.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "ct",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": null
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "ZIP MUST BE FIVE DIGITS AND NONZERO.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "00000",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": null
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PHONE AREA AND EXCHANGE MUST START WITH 2-9.",
+          "fields": {
+            "customer_id": "10000008",
+            "full_name": "Ada Grant",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8601550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000008",
+        "result": null
+      }
+    ],
+    [
+      {
+        "operation": "stored",
+        "customer_id": "10000006",
+        "result": {
+          "customer_id": "10000006",
+          "full_name": "Tomas Vale",
+          "street": "10 Linden Lane",
+          "city": "Hartford",
+          "state_cd": "CT",
+          "zip_code": "06103",
+          "phone": "8605550106",
+          "active_cd": "N",
+          "row_version": 4
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "ACTIVE CUSTOMER NOT FOUND.",
+          "fields": {
+            "customer_id": "10000006"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000006",
+        "result": {
+          "customer_id": "10000006",
+          "full_name": "Tomas Vale",
+          "street": "10 Linden Lane",
+          "city": "Hartford",
+          "state_cd": "CT",
+          "zip_code": "06103",
+          "phone": "8605550106",
+          "active_cd": "N",
+          "row_version": 4
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000007",
+            "full_name": "Mara Lane",
+            "street": "11 Maple Avenue",
+            "city": "Austin",
+            "state_cd": "TX",
+            "zip_code": "78701",
+            "phone": "5125550107"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000007",
+          "version": 999999999,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000007",
+        "result": {
+          "customer_id": "10000007",
+          "full_name": "Mara Lane",
+          "street": "11 Maple Avenue",
+          "city": "Austin",
+          "state_cd": "TX",
+          "zip_code": "78701",
+          "phone": "5125550107",
+          "active_cd": "Y",
+          "row_version": 999999999
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "VERSION LIMIT REACHED. CONTACT SUPPORT.",
+          "fields": {
+            "customer_id": "10000007",
+            "full_name": "Changed",
+            "street": "12 Oak Road",
+            "city": "Hartford",
+            "state_cd": "CT",
+            "zip_code": "06103",
+            "phone": "8605550108"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000007",
+          "version": 999999999,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "VERSION LIMIT REACHED. CONTACT SUPPORT.",
+          "fields": {
+            "customer_id": "10000007"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000007",
+          "version": 999999999,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "VERSION LIMIT REACHED. CONTACT SUPPORT.",
+          "fields": {
+            "customer_id": "10000007"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000007",
+          "version": 999999999,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000007",
+        "result": {
+          "customer_id": "10000007",
+          "full_name": "Mara Lane",
+          "street": "11 Maple Avenue",
+          "city": "Austin",
+          "state_cd": "TX",
+          "zip_code": "78701",
+          "phone": "5125550107",
+          "active_cd": "Y",
+          "row_version": 999999999
+        }
+      }
+    ],
+    [
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550105",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550105"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550105"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER UPDATED.",
+          "fields": {
+            "customer_id": "10000005",
+            "full_name": "Ruth Calder",
+            "street": "9 Alder Way",
+            "city": "Boulder",
+            "state_cd": "CO",
+            "zip_code": "80302",
+            "phone": "3035550195"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000005",
+          "version": 2,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "DELETE BLOCKED: ACCOUNT EXISTS OR REREAD NEEDED.",
+          "fields": {
+            "customer_id": "10000005"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000005",
+        "result": {
+          "customer_id": "10000005",
+          "full_name": "Ruth Calder",
+          "street": "9 Alder Way",
+          "city": "Boulder",
+          "state_cd": "CO",
+          "zip_code": "80302",
+          "phone": "3035550195",
+          "active_cd": "Y",
+          "row_version": 2
+        }
+      }
+    ],
+    [
+      {
+        "operation": "stored",
+        "customer_id": "10000002",
+        "result": {
+          "customer_id": "10000002",
+          "full_name": "Victor Hale",
+          "street": "72 Birch Avenue",
+          "city": "Madison",
+          "state_cd": "WI",
+          "zip_code": "53703",
+          "phone": "6085550102",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000002",
+          "version": 1,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "PRESS PF6 AGAIN TO RETIRE THIS CUSTOMER.",
+          "fields": {
+            "customer_id": "10000002"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000002",
+          "version": 1,
+          "armed": true
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "DELETE BLOCKED: ACCOUNT EXISTS OR REREAD NEEDED.",
+          "fields": {
+            "customer_id": "10000002"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000002",
+        "result": {
+          "customer_id": "10000002",
+          "full_name": "Victor Hale",
+          "street": "72 Birch Avenue",
+          "city": "Madison",
+          "state_cd": "WI",
+          "zip_code": "53703",
+          "phone": "6085550102",
+          "active_cd": "Y",
+          "row_version": 1
+        }
+      }
+    ],
+    [
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "DB2 REQUEST FAILED. SQLCODE -000000911",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550104",
+          "active_cd": "Y",
+          "row_version": 7
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "COMMIT FAILED. READ CUSTOMER TO CHECK OUTCOME.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550104",
+          "active_cd": "Y",
+          "row_version": 7
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550104"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 7,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "COMMIT FAILED. READ CUSTOMER TO CHECK OUTCOME.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "",
+          "version": 0,
+          "armed": false
+        }
+      },
+      {
+        "operation": "customer",
+        "screen": {
+          "message": "CUSTOMER FOUND.",
+          "fields": {
+            "customer_id": "10000004",
+            "full_name": "Elena Frost",
+            "street": "26 Ash Street",
+            "city": "Salem",
+            "state_cd": "OR",
+            "zip_code": "97301",
+            "phone": "5035550194"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "customer_id": "10000004",
+          "version": 8,
+          "armed": false
+        }
+      },
+      {
+        "operation": "stored",
+        "customer_id": "10000004",
+        "result": {
+          "customer_id": "10000004",
+          "full_name": "Elena Frost",
+          "street": "26 Ash Street",
+          "city": "Salem",
+          "state_cd": "OR",
+          "zip_code": "97301",
+          "phone": "5035550194",
+          "active_cd": "Y",
+          "row_version": 8
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000002",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "810.01",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-12-01",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 29
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000002",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION HISTORY ROOT FOR ACCOUNT.",
+          "fields": {
+            "account_id": "20000003",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "19.99",
+            "minimum_usd": "19.99",
+            "paid_usd": "19.98",
+            "due_date": "1988-11-30",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "days_late": 30
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000003",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000004",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "99999999999.99",
+            "minimum_usd": "1000.00",
+            "paid_usd": "10.05",
+            "due_date": "1988-11-01",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "event_date": "1988-11-15",
+            "event_action": "CALL",
+            "event_outcome": "WRONG NUMBER",
+            "event_note": "Phone verification requested",
+            "days_late": 59
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000005",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "875.00",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-10-31",
+            "business_date": "1988-12-30",
+            "delinquency": "60-89 DAYS LATE",
+            "days_late": 60
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000005",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION HISTORY ROOT FOR ACCOUNT.",
+          "fields": {
+            "account_id": "20000006",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "1020.00",
+            "minimum_usd": "37.52",
+            "paid_usd": "17.52",
+            "due_date": "1988-10-02",
+            "business_date": "1988-12-30",
+            "delinquency": "60-89 DAYS LATE",
+            "days_late": 89
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000006",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000007",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "4210.55",
+            "minimum_usd": "200.00",
+            "paid_usd": "20.00",
+            "due_date": "1988-10-01",
+            "business_date": "1988-12-30",
+            "delinquency": "90+ DAYS LATE",
+            "event_date": "1988-11-01",
+            "event_action": "CALL",
+            "event_outcome": "CONTACT MADE",
+            "event_note": "Reviewed past-due amount",
+            "days_late": 90
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000007",
+          "event_key": "1988110100000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO MORE ELIGIBLE ACCOUNTS.",
+          "fields": {
+            "account_id": "20000007"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000007",
+          "event_key": "1988110100000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "LETTER",
+            "event_outcome": "NOTICE MAILED",
+            "event_note": "First reminder sent",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000002"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-30",
+            "event_action": "CALL",
+            "event_outcome": "PROMISE TO PAY",
+            "event_note": "Customer stated payment on January 3",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988123000000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO MORE COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988123000000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000002",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "810.01",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-12-01",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 29
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000002",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION HISTORY ROOT FOR ACCOUNT.",
+          "fields": {
+            "account_id": "20000003",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "19.99",
+            "minimum_usd": "19.99",
+            "paid_usd": "19.98",
+            "due_date": "1988-11-30",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "days_late": 30
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000003",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000008"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000009"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000010"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000011"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000012"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000013"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "",
+          "event_key": ""
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000004",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "99999999999.99",
+            "minimum_usd": "1000.00",
+            "paid_usd": "10.05",
+            "due_date": "1988-11-01",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "event_date": "1988-11-15",
+            "event_action": "CALL",
+            "event_outcome": "WRONG NUMBER",
+            "event_note": "Phone verification requested",
+            "days_late": 59
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO MORE COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000004",
+            "customer_id": "10000002",
+            "full_name": "Victor Hale",
+            "street": "72 Birch Avenue",
+            "city": "Madison",
+            "state_cd": "WI",
+            "zip_code": "53703",
+            "phone": "6085550102",
+            "balance_usd": "99999999999.99",
+            "minimum_usd": "1000.00",
+            "paid_usd": "10.05",
+            "due_date": "1988-11-01",
+            "business_date": "1988-12-30",
+            "delinquency": "30-59 DAYS LATE",
+            "days_late": 59
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000004",
+          "event_key": "1988111500000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000007",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "4210.55",
+            "minimum_usd": "200.00",
+            "paid_usd": "20.00",
+            "due_date": "1988-10-01",
+            "business_date": "1988-12-30",
+            "delinquency": "90+ DAYS LATE",
+            "event_date": "1988-11-01",
+            "event_action": "CALL",
+            "event_outcome": "CONTACT MADE",
+            "event_note": "Reviewed past-due amount",
+            "days_late": 90
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000007",
+          "event_key": "1988110100000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000007",
+            "customer_id": "10000003",
+            "full_name": "Iris Mercer",
+            "street": "5 Wren Road",
+            "city": "Albany",
+            "state_cd": "NY",
+            "zip_code": "12207",
+            "phone": "5185550103",
+            "balance_usd": "4210.55",
+            "minimum_usd": "200.00",
+            "paid_usd": "20.00",
+            "due_date": "1988-10-01",
+            "business_date": "1988-12-30",
+            "delinquency": "90+ DAYS LATE",
+            "event_date": "1988-12-10",
+            "event_action": "LETTER",
+            "event_outcome": "NOTICE MAILED",
+            "event_note": "Second reminder sent",
+            "days_late": 90
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000007",
+          "event_key": "1988121000000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "ACCOUNT NOT FOUND OR NOT DELINQUENT.",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "COLLECTION HISTORY UNAVAILABLE. IMS STATUS AI",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": ""
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      }
+    ],
+    [
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+          "fields": {
+            "account_id": "20000001",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "2475.38",
+            "minimum_usd": "125.00",
+            "paid_usd": "124.99",
+            "due_date": "1988-12-29",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "event_date": "1988-12-29",
+            "event_action": "CALL",
+            "event_outcome": "NO ANSWER",
+            "event_note": "No contact on first attempt",
+            "days_late": 1
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "DB2 BROWSE FAILED. SQLCODE -000000904",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "DB2 BROWSE FAILED. SQLCODE -000000904",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "DB2 BROWSE FAILED. SQLCODE -000000904",
+          "fields": {
+            "account_id": "20000001"
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000001",
+          "event_key": "1988122900000001"
+        }
+      },
+      {
+        "operation": "browse",
+        "screen": {
+          "message": "NO COLLECTION EVENTS AS OF BUSINESS DATE.",
+          "fields": {
+            "account_id": "20000002",
+            "customer_id": "10000001",
+            "full_name": "Nora Ellison",
+            "street": "18 Cedar Lane",
+            "city": "Fairview",
+            "state_cd": "OH",
+            "zip_code": "44022",
+            "phone": "2165550101",
+            "balance_usd": "810.01",
+            "minimum_usd": "50.00",
+            "paid_usd": "0.00",
+            "due_date": "1988-12-01",
+            "business_date": "1988-12-30",
+            "delinquency": "01-29 DAYS LATE",
+            "days_late": 29
+          },
+          "abend": "",
+          "ended": false
+        },
+        "position": {
+          "account_id": "20000002",
+          "event_key": ""
+        }
+      }
+    ]
+  ]
+}

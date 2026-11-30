@@ -1,0 +1,69 @@
+DEBTSET  DFHMSD TYPE=&SYSPARM,MODE=INOUT,LANG=COBOL,                   X
+               STORAGE=AUTO,TIOAPFX=YES
+DEBT     DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+         DFHMDF POS=(1,2),LENGTH=31,ATTRB=(ASKIP),                     X
+               INITIAL='DELINQUENT CREDIT CARD ACCOUNTS'
+         DFHMDF POS=(23,2),LENGTH=36,ATTRB=(ASKIP),                    X
+               INITIAL='Enter Select/First  PF8 Next Account'
+         DFHMDF POS=(23,43),LENGTH=14,ATTRB=(ASKIP),                   X
+               INITIAL='PF5 Next Event'
+         DFHMDF POS=(24,2),LENGTH=8,ATTRB=(ASKIP),                     X
+               INITIAL='PF3 Exit'
+         DFHMDF POS=(4,2),LENGTH=10,ATTRB=(ASKIP),                     X
+               INITIAL='Account ID'
+ACC      DFHMDF POS=(4,19),LENGTH=8,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(4,28),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(5,2),LENGTH=11,ATTRB=(ASKIP),                     X
+               INITIAL='Customer ID'
+CUS      DFHMDF POS=(5,19),LENGTH=8,ATTRB=(ASKIP)
+         DFHMDF POS=(6,2),LENGTH=4,ATTRB=(ASKIP),                      X
+               INITIAL='Name'
+CNM      DFHMDF POS=(6,19),LENGTH=30,ATTRB=(ASKIP)
+         DFHMDF POS=(7,2),LENGTH=6,ATTRB=(ASKIP),                      X
+               INITIAL='Street'
+CAD      DFHMDF POS=(7,19),LENGTH=32,ATTRB=(ASKIP)
+         DFHMDF POS=(8,2),LENGTH=4,ATTRB=(ASKIP),                      X
+               INITIAL='City'
+CCT      DFHMDF POS=(8,19),LENGTH=20,ATTRB=(ASKIP)
+         DFHMDF POS=(9,2),LENGTH=5,ATTRB=(ASKIP),                      X
+               INITIAL='State'
+CST      DFHMDF POS=(9,19),LENGTH=2,ATTRB=(ASKIP)
+         DFHMDF POS=(9,27),LENGTH=3,ATTRB=(ASKIP),                     X
+               INITIAL='ZIP'
+CZP      DFHMDF POS=(9,32),LENGTH=5,ATTRB=(ASKIP)
+         DFHMDF POS=(10,2),LENGTH=5,ATTRB=(ASKIP),                     X
+               INITIAL='Phone'
+CPH      DFHMDF POS=(10,19),LENGTH=10,ATTRB=(ASKIP)
+         DFHMDF POS=(12,2),LENGTH=11,ATTRB=(ASKIP),                    X
+               INITIAL='Balance USD'
+BAL      DFHMDF POS=(12,19),LENGTH=14,ATTRB=(ASKIP)
+         DFHMDF POS=(13,2),LENGTH=11,ATTRB=(ASKIP),                    X
+               INITIAL='Minimum USD'
+MIN      DFHMDF POS=(13,19),LENGTH=14,ATTRB=(ASKIP)
+         DFHMDF POS=(14,2),LENGTH=8,ATTRB=(ASKIP),                     X
+               INITIAL='Paid USD'
+PMT      DFHMDF POS=(14,19),LENGTH=14,ATTRB=(ASKIP)
+         DFHMDF POS=(15,2),LENGTH=8,ATTRB=(ASKIP),                     X
+               INITIAL='Due date'
+DUE      DFHMDF POS=(15,19),LENGTH=10,ATTRB=(ASKIP)
+         DFHMDF POS=(16,2),LENGTH=11,ATTRB=(ASKIP),                    X
+               INITIAL='Delinquency'
+DLQ      DFHMDF POS=(16,19),LENGTH=15,ATTRB=(ASKIP)
+         DFHMDF POS=(17,2),LENGTH=5,ATTRB=(ASKIP),                     X
+               INITIAL='As of'
+ASD      DFHMDF POS=(17,19),LENGTH=10,ATTRB=(ASKIP)
+         DFHMDF POS=(19,2),LENGTH=10,ATTRB=(ASKIP),                    X
+               INITIAL='Event date'
+HDT      DFHMDF POS=(19,19),LENGTH=10,ATTRB=(ASKIP)
+         DFHMDF POS=(19,30),LENGTH=4,ATTRB=(ASKIP),                    X
+               INITIAL='Type'
+HAC      DFHMDF POS=(19,35),LENGTH=8,ATTRB=(ASKIP)
+         DFHMDF POS=(20,2),LENGTH=7,ATTRB=(ASKIP),                     X
+               INITIAL='Outcome'
+HOU      DFHMDF POS=(20,19),LENGTH=24,ATTRB=(ASKIP)
+         DFHMDF POS=(21,2),LENGTH=4,ATTRB=(ASKIP),                     X
+               INITIAL='Note'
+HNT      DFHMDF POS=(21,19),LENGTH=56,ATTRB=(ASKIP)
+MSG      DFHMDF POS=(22,2),LENGTH=76,ATTRB=(ASKIP)
+         DFHMSD TYPE=FINAL
+         END

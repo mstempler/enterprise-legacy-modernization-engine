@@ -1,0 +1,13 @@
+{
+  "independent_replay_processes": 2,
+  "replay_outputs_identical": true,
+  "replay_sha256": "9c0d5815f5f9ca89733bd75f7b30b17e792671e16e6d02e9c4b1259c04272689",
+  "independent_verifier_processes": 2,
+  "verifier_outcomes_identical_excluding_timings_and_diagnostics": true,
+  "verifier_outcomes_sha256": "67770da2cd03a20066f7c8b9f23942efaece9b3d54efcfb333aa54857df3a33d",
+  "strict_cobol_probe": {
+    "exit_code": 1,
+    "stdout": "gnucobol-with-emulated-dependencies {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 34}\ncobc unavailable; GnuCOBOL compilation and execution were not performed",
+    "stderr": ""
+  }
+}

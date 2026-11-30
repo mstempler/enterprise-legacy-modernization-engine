@@ -1,0 +1,1119 @@
+{
+  "mission_id": "phase3-validation-002",
+  "status": "awaiting_human_approval",
+  "provider": "deterministic-offline",
+  "mcp_transport": "stdio",
+  "target_programs": [
+    "CUSTMNT",
+    "DEBTBRW"
+  ],
+  "integrity_ok": true,
+  "discovery_report": {
+    "target_programs": [
+      "CUSTMNT",
+      "DEBTBRW"
+    ],
+    "inventory_summary": {
+      "total_files": 105,
+      "frozen_files_in_scope": 26,
+      "category_counts": {
+        "other": 3,
+        "docs": 2,
+        "evidence": 39,
+        "bms": 2,
+        "cobol": 2,
+        "copybook": 5,
+        "db2": 1,
+        "ims": 2,
+        "jcl": 4,
+        "modernization": 24,
+        "reference": 8,
+        "spec": 2,
+        "test-data": 6,
+        "tests": 5
+      }
+    },
+    "programs": [
+      {
+        "program_id": "CUSTMNT",
+        "source": "legacy/cobol/CUSTMNT.cbl",
+        "line_count": 356,
+        "paragraph_count": 18,
+        "paragraphs": [
+          "MAIN-LOGIC",
+          "PROCESS-INPUT",
+          "DISPATCH-REQUEST",
+          "FORGET-VERSION",
+          "REQUIRE-VERSION",
+          "VALIDATE-CONTACT",
+          "READ-CUSTOMER",
+          "CLEAR-CONTACT",
+          "CREATE-CUSTOMER",
+          "UPDATE-CUSTOMER",
+          "REQUEST-DELETE",
+          "DELETE-CUSTOMER",
+          "CHECK-CHANGE",
+          "REMEMBER-VERSION",
+          "COMMIT-CHANGE",
+          "ROLLBACK-CHANGE",
+          "FAIL-WRITE",
+          "REPORT-SQL"
+        ],
+        "copybooks": [
+          "DFHAID",
+          "CUSTSET"
+        ],
+        "exec_counts": {
+          "SQL": 6,
+          "CICS": 8,
+          "DLI": 0
+        }
+      },
+      {
+        "program_id": "DEBTBRW",
+        "source": "legacy/cobol/DEBTBRW.cbl",
+        "line_count": 317,
+        "paragraph_count": 13,
+        "paragraphs": [
+          "MAIN-LOGIC",
+          "PROCESS-INPUT",
+          "DISPATCH-REQUEST",
+          "START-ACCOUNT",
+          "FIND-ACCOUNT",
+          "READ-HISTORY",
+          "GET-HISTORY",
+          "GET-NEXT-EVENT",
+          "NO-MORE-EVENTS",
+          "FORMAT-ACCOUNT",
+          "FORMAT-EVENT",
+          "REPORT-SQL",
+          "REPORT-IMS"
+        ],
+        "copybooks": [
+          "DFHAID",
+          "DEBTSET",
+          "COLLSEG"
+        ],
+        "exec_counts": {
+          "SQL": 7,
+          "CICS": 5,
+          "DLI": 4
+        }
+      }
+    ],
+    "db2_tables": [
+      {
+        "name": "PORT.CUSTOMER",
+        "tablespace": "PORTDB.CUSTTS",
+        "columns": [
+          {
+            "name": "ROW_VERSION",
+            "type": "INTEGER"
+          }
+        ],
+        "foreign_keys": []
+      },
+      {
+        "name": "PORT.CARD_ACCOUNT",
+        "tablespace": "PORTDB.CARDTS",
+        "columns": [
+          {
+            "name": "DUE_DATE",
+            "type": "DATE"
+          }
+        ],
+        "foreign_keys": [
+          "PORT.CUSTOMER"
+        ]
+      }
+    ],
+    "db2_indexes": [
+      {
+        "name": "PORT.CUSTPK",
+        "table": "PORT.CUSTOMER",
+        "unique": true,
+        "columns": [
+          "CUSTOMER_ID"
+        ]
+      },
+      {
+        "name": "PORT.CARDPK",
+        "table": "PORT.CARD_ACCOUNT",
+        "unique": true,
+        "columns": [
+          "ACCOUNT_ID"
+        ]
+      },
+      {
+        "name": "PORT.CARDCUST",
+        "table": "PORT.CARD_ACCOUNT",
+        "unique": false,
+        "columns": [
+          "CUSTOMER_ID",
+          "ACCOUNT_ID"
+        ]
+      }
+    ],
+    "ims_dbd": {
+      "source": "legacy/ims/COLLDB.dbd",
+      "dbd_name": "COLLDB",
+      "access": "HDAM",
+      "segments": [
+        {
+          "name": "COLLACCT",
+          "parent": "0",
+          "bytes": 8
+        },
+        {
+          "name": "COLLEVNT",
+          "parent": "COLLACCT",
+          "bytes": 104
+        }
+      ],
+      "fields": [
+        {
+          "name": "ACCTKEY",
+          "bytes": 8,
+          "start": 1
+        },
+        {
+          "name": "EVNTKEY",
+          "bytes": 16,
+          "start": 1
+        }
+      ]
+    },
+    "ims_psb": {
+      "source": "legacy/ims/COLLPSB.psb",
+      "psb_name": "COLLPSB",
+      "dbd_name": "COLLDB",
+      "procopt": "G",
+      "keylen": 24,
+      "sensegs": [
+        {
+          "name": "COLLACCT",
+          "parent": "0"
+        },
+        {
+          "name": "COLLEVNT",
+          "parent": "COLLACCT"
+        }
+      ]
+    },
+    "coupling_points": [
+      {
+        "resource": "PORT.CUSTOMER",
+        "coupling": "CUSTMNT writes (INSERT/UPDATE/RETIRE); DEBTBRW reads via inner join with PORT.CARD_ACCOUNT",
+        "risk": "Active flag and ROW_VERSION synchronization; retirement blocked if any CARD_ACCOUNT exists"
+      },
+      {
+        "resource": "PORT.CARD_ACCOUNT",
+        "coupling": "CUSTMNT checks existence (NOT EXISTS); DEBTBRW filters open delinquent accounts",
+        "risk": "Upstream origination must share FOR UPDATE lock protocol on CUSTOMER row"
+      },
+      {
+        "resource": "COLLDB / COLLPSB",
+        "coupling": "DEBTBRW reads IMS segments after DB2 cursor close; CUSTMNT does not touch IMS",
+        "risk": "Two-store temporal skew between DB2 CS read and IMS DL/I read"
+      }
+    ],
+    "inspected_checksums": {
+      "legacy/cobol/CUSTMNT.cbl": {
+        "sha256": "a8d176c42cebfb137435e85b6f2a609fc2eff36ba231d874c9db6023258330fd",
+        "frozen": true,
+        "total_lines": 356
+      },
+      "legacy/cobol/DEBTBRW.cbl": {
+        "sha256": "f77cf5b84af1bc145ed9b2a36239ed041361b9c383de10d821b4b6c0a138c8f7",
+        "frozen": true,
+        "total_lines": 317
+      },
+      "legacy/db2/PORTDDL.sql": {
+        "sha256": "00ce7108ca072de5552ccefed6298822c7357d77d3d13f42ce68d4c4486ba03e",
+        "frozen": true,
+        "total_lines": 40
+      },
+      "legacy/ims/COLLDB.dbd": {
+        "sha256": "f8facefab267e84d198a483d8d8353b994350e6d9a2efdb160138a4069412e3f",
+        "frozen": true,
+        "total_lines": 10
+      },
+      "legacy/ims/COLLPSB.psb": {
+        "sha256": "3b63ba4229fd9cf5a5d7dbc797d2adc38bfe6735be94f81c064920408b894398",
+        "frozen": true,
+        "total_lines": 5
+      }
+    }
+  },
+  "semantic_report": {
+    "programs_analyzed": [
+      "CUSTMNT",
+      "DEBTBRW"
+    ],
+    "spec_sections_checked": [
+      "# Functional specifications",
+      "## CMNT \u00b7 Consumer customer maintenance",
+      "## DBRW \u00b7 Delinquent card accounts",
+      "# Dependency mapping and data contracts",
+      "## Integration keys and layouts",
+      "## Ownership and invariants"
+    ],
+    "business_rules": [
+      {
+        "id": "BR-CMNT-01",
+        "program": "CUSTMNT",
+        "paragraph": "READ-CUSTOMER",
+        "title": "Active-only customer read and session version retention",
+        "rule": "Reads CUSTOMER_ID only when ACTIVE_CD = 'Y'; retains H-CID and H-VERSION in COMMAREA (C1) for subsequent writes; missing/retired rows clear contact fields.",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 201,
+          "snippet": "WHERE CUSTOMER_ID = :H-CID AND ACTIVE_CD = 'Y'"
+        },
+        "acceptance_cases": [
+          "C01",
+          "C10"
+        ]
+      },
+      {
+        "id": "BR-CMNT-02",
+        "program": "CUSTMNT",
+        "paragraph": "CREATE-CUSTOMER",
+        "title": "Customer creation at version 1 with permanent retired-ID reservation",
+        "rule": "PF4 inserts active customer at ROW_VERSION = 1; SQLCODE -803 rolls back and rejects both existing and retired IDs.",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 224,
+          "snippet": "VALUES (:H-CID, :H-NAME, :H-STREET, :H-CITY, :H-STATE,"
+        },
+        "acceptance_cases": [
+          "C02",
+          "C03"
+        ]
+      },
+      {
+        "id": "BR-CMNT-03",
+        "program": "CUSTMNT",
+        "paragraph": "VALIDATE-CONTACT",
+        "title": "US contact syntactic validation",
+        "rule": "Requires nonzero 8-digit CID, nonblank NAME/STREET/CITY, 2 uppercase letters STATE, nonzero 5-digit ZIP, 10-digit PHONE with area & exchange first digit >= '2'.",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 189,
+          "snippet": "WHEN H-PHONE(1:1) < '2' OR H-PHONE(4:1) < '2'"
+        },
+        "acceptance_cases": [
+          "C09"
+        ]
+      },
+      {
+        "id": "BR-CMNT-04",
+        "program": "CUSTMNT",
+        "paragraph": "UPDATE-CUSTOMER",
+        "title": "Optimistic concurrency and version ceiling 999,999,999",
+        "rule": "PF5 requires prior read (S-VERSION > 0 and S-CID = H-CID), blocks updates at H-VERSION = 999999999, and increments ROW_VERSION atomically where ACTIVE_CD='Y' AND ROW_VERSION=:H-VERSION.",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 244,
+          "snippet": "IF H-VERSION = 999999999"
+        },
+        "acceptance_cases": [
+          "C04",
+          "C05",
+          "C06",
+          "C11"
+        ],
+        "supplemental_cases": [
+          "B02_version_boundary"
+        ]
+      },
+      {
+        "id": "BR-CMNT-05",
+        "program": "CUSTMNT",
+        "paragraph": "REQUEST-DELETE / DELETE-CUSTOMER",
+        "title": "Two-step logical retirement blocked by any linked card account",
+        "rule": "First PF6 arms S-DELETE='Y'; any intervening non-PF6 key or MAPFAIL cancels arming; second PF6 sets ACTIVE_CD='N' and increments ROW_VERSION iff NOT EXISTS any CARD_ACCOUNT (open or closed).",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 289,
+          "snippet": "AND NOT EXISTS"
+        },
+        "acceptance_cases": [
+          "C07",
+          "C08",
+          "C12",
+          "C13"
+        ],
+        "supplemental_cases": [
+          "B01_retirement_cancellation"
+        ]
+      },
+      {
+        "id": "BR-CMNT-06",
+        "program": "CUSTMNT",
+        "paragraph": "COMMIT-CHANGE / ROLLBACK-CHANGE",
+        "title": "CICS SYNCPOINT commit uncertainty and CMRB rollback abend",
+        "rule": "Only acknowledges writes after CICS SYNCPOINT NORMAL; failed syncpoint attempts rollback and instructs reread; rollback failure abends with CMRB; lost SEND after commit preserves durable DB2 change.",
+        "evidence": {
+          "file": "legacy/cobol/CUSTMNT.cbl",
+          "line": 344,
+          "snippet": "EXEC CICS ABEND ABCODE('CMRB') END-EXEC"
+        },
+        "acceptance_cases": [
+          "C14"
+        ],
+        "supplemental_cases": [
+          "B03_rollback_abend",
+          "B11_lost_commit_acknowledgment"
+        ]
+      },
+      {
+        "id": "BR-DBRW-01",
+        "program": "DEBTBRW",
+        "paragraph": "ELIGIBLE CURSOR",
+        "title": "Five-predicate delinquency eligibility and exact cent/date comparison",
+        "rule": "Account eligible iff CUSTOMER.ACTIVE_CD='Y', ACCOUNT_STATE='O', CURRENT_BALANCE > 0, MINIMUM_DUE > PAID_TO_DATE (1 cent short qualifies), and DUE_DATE < CURRENT DATE (due-today excluded).",
+        "evidence": {
+          "file": "legacy/cobol/DEBTBRW.cbl",
+          "line": 40,
+          "snippet": "AND A.MINIMUM_DUE > A.PAID_TO_DATE"
+        },
+        "acceptance_cases": [
+          "D01",
+          "D04",
+          "D05",
+          "D07"
+        ],
+        "supplemental_cases": [
+          "B04_leap_day",
+          "B07_inactive_customer"
+        ]
+      },
+      {
+        "id": "BR-DBRW-02",
+        "program": "DEBTBRW",
+        "paragraph": "DISPATCH-REQUEST / FIND-ACCOUNT",
+        "title": "Stateless key-based account pagination and error precedence",
+        "rule": "Blank Enter starts at '00000000'; typed Enter selects exact ID; PF8 advances > S-ACCOUNT; cursor opens, fetches one row, and closes per task; FETCH error precedes CLOSE error; failed/empty DB2 preserves anchor.",
+        "evidence": {
+          "file": "legacy/cobol/DEBTBRW.cbl",
+          "line": 187,
+          "snippet": "WHEN FETCH-CODE NOT = ZERO AND FETCH-CODE NOT = 100"
+        },
+        "acceptance_cases": [
+          "D01",
+          "D09"
+        ],
+        "supplemental_cases": [
+          "B08_input_and_cursor_reset",
+          "B09_fetch_error_precedence",
+          "B10_next_account_insert_below_anchor"
+        ]
+      },
+      {
+        "id": "BR-DBRW-03",
+        "program": "DEBTBRW",
+        "paragraph": "FORMAT-ACCOUNT",
+        "title": "Delinquency band thresholds and 11.2 decimal money formatting",
+        "rule": "Bands: <30 -> '01-29 DAYS LATE', <60 -> '30-59 DAYS LATE', <90 -> '60-89 DAYS LATE', else '90+ DAYS LATE'; balances up to 99999999999.99 formatted with PIC ZZZZZZZZZZ9.99 without rounding.",
+        "evidence": {
+          "file": "legacy/cobol/DEBTBRW.cbl",
+          "line": 287,
+          "snippet": "WHEN H-DAYS-LATE < 30 MOVE '01-29 DAYS LATE'"
+        },
+        "acceptance_cases": [
+          "D01",
+          "D05"
+        ],
+        "supplemental_cases": [
+          "B04_leap_day"
+        ]
+      },
+      {
+        "id": "BR-DBRW-04",
+        "program": "DEBTBRW",
+        "paragraph": "READ-HISTORY / GET-HISTORY / GET-NEXT-EVENT",
+        "title": "IMS chronological event traversal bounded by DB2 business date",
+        "rule": "Schedules COLLPSB, GU COLLACCT, GNP COLLEVNT > S-EVENT; distinguishes missing root ('GE' on GU) from empty/end events; validates numeric date & nonzero sequence; excludes EVENT-DATE > AS-OF-KEY; preserves DB2 screen on IMS error.",
+        "evidence": {
+          "file": "legacy/cobol/DEBTBRW.cbl",
+          "line": 246,
+          "snippet": "WHEN EVENT-DATE > AS-OF-KEY"
+        },
+        "acceptance_cases": [
+          "D02",
+          "D03",
+          "D06",
+          "D08"
+        ],
+        "supplemental_cases": [
+          "B05_ims_retry_current_position",
+          "B06_invalid_history_key"
+        ]
+      }
+    ],
+    "state_machines": [
+      {
+        "program": "CUSTMNT",
+        "commarea_tag": "C1",
+        "commarea_bytes": 15,
+        "states": [
+          "UNINITIALIZED",
+          "LOADED_ACTIVE",
+          "DELETE_ARMED",
+          "ENDED_OR_ABENDED"
+        ],
+        "transitions": [
+          {
+            "from": "ANY",
+            "event": "Enter (valid ID, found)",
+            "to": "LOADED_ACTIVE",
+            "effect": "S-CID=H-CID, S-VERSION=ROW_VERSION, S-DELETE=SPACE"
+          },
+          {
+            "from": "LOADED_ACTIVE",
+            "event": "PF6 (first press, version < 999999999)",
+            "to": "DELETE_ARMED",
+            "effect": "S-DELETE='Y'"
+          },
+          {
+            "from": "DELETE_ARMED",
+            "event": "PF6 (confirmed, 0 linked accounts)",
+            "to": "UNINITIALIZED",
+            "effect": "ACTIVE_CD='N', FORGET-VERSION"
+          },
+          {
+            "from": "DELETE_ARMED",
+            "event": "Non-PF6 / MAPFAIL / CLEAR",
+            "to": "LOADED_ACTIVE_OR_UNINITIALIZED",
+            "effect": "S-DELETE=SPACE"
+          },
+          {
+            "from": "ANY",
+            "event": "PF3 / ROLLBACK_FAIL",
+            "to": "ENDED_OR_ABENDED",
+            "effect": "RETURN or ABEND CMRB"
+          }
+        ],
+        "verified_line_count": 356
+      },
+      {
+        "program": "DEBTBRW",
+        "commarea_tag": "D1",
+        "commarea_bytes": 26,
+        "states": [
+          "UNPOSITIONED",
+          "ACCOUNT_SELECTED",
+          "BROWSING_EVENTS",
+          "ENDED"
+        ],
+        "transitions": [
+          {
+            "from": "ANY",
+            "event": "Enter (blank or account ID) / PF8",
+            "to": "ACCOUNT_SELECTED",
+            "effect": "S-ACCOUNT=H-ACCOUNT, S-EVENT=ALL '0', read first eligible event"
+          },
+          {
+            "from": "ACCOUNT_SELECTED",
+            "event": "PF5 (matching screen account)",
+            "to": "BROWSING_EVENTS",
+            "effect": "Reselect account, advance S-EVENT if event_date <= as_of"
+          },
+          {
+            "from": "ANY",
+            "event": "CLEAR",
+            "to": "UNPOSITIONED",
+            "effect": "Reset S-ACCOUNT and S-EVENT"
+          },
+          {
+            "from": "ANY",
+            "event": "PF3",
+            "to": "ENDED",
+            "effect": "EXEC CICS RETURN"
+          }
+        ],
+        "verified_line_count": 317
+      }
+    ],
+    "validation_contracts": {
+      "customer_id": "8 ASCII digits, not '00000000'",
+      "account_id": "8 ASCII digits, not '00000000' (blank allowed on DBRW Enter/PF8)",
+      "state_cd": "2 uppercase ASCII letters [A-Z]{2}",
+      "zip_code": "5 ASCII digits, not '00000' (preserves leading zeros)",
+      "phone": "10 ASCII digits; area code [0] and exchange [3] first digits in '2'..'9'",
+      "money": "DECIMAL(13,2) / PIC S9(11)V99 COMP-3; max displayed 99999999999.99",
+      "event_key": "16 digits YYYYMMDD + 8-digit sequence (> '00000000')",
+      "source_lines_inspected": {
+        "CUSTMNT": 356,
+        "DEBTBRW": 317
+      }
+    },
+    "acceptance_case_count": 23,
+    "supplemental_case_count": 11
+  },
+  "architecture_design": {
+    "architecture_style": "Modular Monolith / Bounded-Context Services with Strangler-Fig Edge",
+    "target_stack": {
+      "runtime": "Python 3.13+ (or equivalent strongly-typed service layer) behind HTTP/JSON API",
+      "relational_store": "PostgreSQL (ACID transactions, DECIMAL(13,2) / integer-cents storage, optimistic ROW_VERSION)",
+      "collection_history_store": "Relational or append-only event table preserving (ACCOUNT_ID, EVENT_DATE, EVENT_SEQUENCE) ascending order",
+      "ui_boundary": "Stateless REST/JSON + OpenAPI contract replacing 24x80 3270 BMS maps (CUSTSET, DEBTSET)",
+      "session_replacement": "Explicit client state tokens (ETag/row_version, two-step delete_confirmation_token, keyset cursor)"
+    },
+    "bounded_contexts": [
+      {
+        "name": "CustomerMaintenanceContext",
+        "legacy_origin": "CMNT / CUSTMNT",
+        "responsibilities": [
+          "Create, read, update, and logically retire consumer contact records",
+          "Preserve 8-digit nonzero customer IDs and leading-zero 5-digit ZIP codes as fixed text",
+          "Enforce US contact syntactic validation and optimistic ROW_VERSION concurrency up to 999,999,999",
+          "Block retirement when any linked CARD_ACCOUNT (open or closed) exists"
+        ],
+        "api_endpoints": [
+          {
+            "method": "GET",
+            "path": "/api/v1/customers/{customer_id}",
+            "legacy_aid": "Enter"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/customers",
+            "legacy_aid": "PF4"
+          },
+          {
+            "method": "PUT",
+            "path": "/api/v1/customers/{customer_id}",
+            "legacy_aid": "PF5"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/customers/{customer_id}/retire-intent",
+            "legacy_aid": "PF6 (step 1)"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/customers/{customer_id}",
+            "legacy_aid": "PF6 (step 2)"
+          }
+        ],
+        "isolation_requirement": "SERIALIZABLE or FOR UPDATE lock protocol shared with upstream account origination"
+      },
+      {
+        "name": "DelinquencyBrowseContext",
+        "legacy_origin": "DBRW / DEBTBRW",
+        "responsibilities": [
+          "Read-only join of active customers and open delinquent card accounts",
+          "Exact decimal-cent delinquency eligibility (CURRENT_BALANCE > 0, MINIMUM_DUE > PAID_TO_DATE, DUE_DATE < business_date)",
+          "Deterministic keyset pagination ordered by ACCOUNT_ID ascending",
+          "Chronological collection history traversal ordered by YYYYMMDD + 8-digit sequence <= business_date"
+        ],
+        "api_endpoints": [
+          {
+            "method": "GET",
+            "path": "/api/v1/delinquent-accounts",
+            "legacy_aid": "Enter (blank) / PF8"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/delinquent-accounts/{account_id}",
+            "legacy_aid": "Enter (account_id)"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/delinquent-accounts/{account_id}/events",
+            "legacy_aid": "PF5"
+          }
+        ],
+        "isolation_requirement": "READ COMMITTED (preserving DB2 CS point-in-time read separation from history)"
+      }
+    ],
+    "data_mapping": {
+      "db2_tables_mapped": [
+        "PORT.CUSTOMER",
+        "PORT.CARD_ACCOUNT"
+      ],
+      "ims_segments_mapped": [
+        "COLLACCT",
+        "COLLEVNT"
+      ],
+      "money_representation": "Exact integer cents internally, formatted as two-decimal fixed string matching PIC S9(11)V99 COMP-3",
+      "commarea_elimination": "15-byte C1 and 26-byte D1 COMMAREAs mapped to stateless request headers/tokens without storing PII in session state"
+    },
+    "fault_and_consistency_model": {
+      "syncpoint_replacement": "ACID database transaction with explicit idempotency/reread guidance on ambiguous transport failure",
+      "uncertain_commit_handling": "Expose explicit 'ambiguous_commit' outcome instructing client to re-GET resource (matches Case C14 and B11)",
+      "degraded_history_mode": "If collection history store is unavailable, return DB2 account/customer summary with explicit history_unavailable status (matches Case D08)"
+    },
+    "coverage_summary": {
+      "programs_analyzed": [
+        "CUSTMNT",
+        "DEBTBRW"
+      ],
+      "business_rules_incorporated": 10,
+      "open_mainframe_gaps_carried": 4
+    },
+    "provider_used": "deterministic-offline",
+    "model_id": "rule-grounded-static-synthesizer-v1",
+    "offline": true,
+    "audit_gaps_incorporated": [
+      "- The recorded host had no `cobc`. Docker Client 27.4.0 was present, but the default and Docker Desktop Linux daemon pipes were absent. WSL distribution enumeration returned access denied. Direct HTTPS probes to two candidate compiler sources could not connect. The generated COBOL was therefore neither compiled nor run here.",
+      "- A successful compiler run will exercise the original COBOL control and formatting under emulated dependencies. A separate mainframe environment is required for historical verification of BMS/3270, SQLCA and lock semantics, static plans, IMS navigation, EBCDIC and attachment behaviors.",
+      "- Physical lock races, crash durability, distributed syncpoints and region-level abends have no execution evidence. Interleaved sessions and injected dependency outcomes provide deterministic scenario coverage.",
+      "- The source handles a modeled subset of IMS and SQL statuses. Invalid calendar dates from inconsistent upstream data, native translator failures and additional subsystem return codes remain outside the acceptance oracle."
+    ]
+  },
+  "verification_report": {
+    "passed": true,
+    "failure_reasons": [],
+    "integrity": {
+      "integrity_ok": true,
+      "verified_count": 26,
+      "expected_count": 26
+    },
+    "simulation_execution": {
+      "counts": {
+        "passed": 34,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "seconds": 0.143279,
+      "cli_exit_code": 0
+    },
+    "mutation_execution": {
+      "total_mutations": 7,
+      "killed": 7,
+      "details": {
+        "stale-write": "killed",
+        "ignore-closed-link": "killed",
+        "due-today": "killed",
+        "minimum-met": "killed",
+        "drop-cents": "killed",
+        "future-event": "killed",
+        "commit-on-rollback": "killed"
+      }
+    },
+    "gnucobol_host_status": {
+      "executed_in_phase3": false,
+      "baseline_recorded_reason": "cobc unavailable; GnuCOBOL compilation and execution were not performed",
+      "note": "No GnuCOBOL execution claimed in Phase 3; cobc unavailable on this Windows host."
+    },
+    "traceability_coverage": {
+      "total_oracle_cases": 34,
+      "mapped_cases": 34,
+      "unmapped_cases": []
+    }
+  },
+  "governance_report": {
+    "decision": "approve_for_human_gate",
+    "rationale": "All Phase 3 automated governance, security, and verification controls passed; ready for human approval checkpoint.",
+    "checks": [
+      {
+        "id": "GOV-01",
+        "control": "Frozen baseline integrity (26 SHA-256 files)",
+        "passed": true
+      },
+      {
+        "id": "GOV-02",
+        "control": "Acceptance & mutation verification gate",
+        "passed": true
+      },
+      {
+        "id": "GOV-03",
+        "control": "Zero paid API / strict offline provider compliance",
+        "passed": true
+      },
+      {
+        "id": "GOV-04",
+        "control": "Phase 3 scope boundary (target migration not implemented)",
+        "passed": true
+      },
+      {
+        "id": "GOV-05",
+        "control": "Traceable rules and migration waves generated",
+        "passed": true
+      }
+    ],
+    "threat_model": [
+      {
+        "id": "TM-01",
+        "stride": "Tampering",
+        "asset": "Frozen legacy baseline & golden fixtures",
+        "risk": "Unauthorized modification of COBOL/DDL/CSV artifacts corrupting equivalence oracle",
+        "mitigation": "Dual-copy SHA-256 verification before and after mission; read-only MCP tool annotations",
+        "status": "MITIGATED"
+      },
+      {
+        "id": "TM-02",
+        "stride": "Elevation of Privilege / Path Traversal",
+        "asset": "MCP Server inspect_source & repo_inventory",
+        "risk": "Path traversal (../) or reading sensitive host/git/venv/credential files",
+        "mitigation": "resolve_safe_repo_path jail check via Path.is_relative_to + blocked hidden dirs",
+        "status": "MITIGATED"
+      },
+      {
+        "id": "TM-03",
+        "stride": "Information Disclosure",
+        "asset": "Customer PII (FULL_NAME, STREET, CITY, ZIP, PHONE)",
+        "risk": "Exposure of customer PII in logs, checkpoints, or error traces during migration",
+        "mitigation": "Phase 3 processes schema/rules/synthetic fixtures only; Phase 4 target must enforce TLS, encryption at rest, and PII redaction in logs",
+        "status": "CONTROL_SPECIFIED_FOR_PHASE_4"
+      },
+      {
+        "id": "TM-04",
+        "stride": "Tampering / Race Condition (TOCTOU)",
+        "asset": "PORT.CUSTOMER retirement vs PORT.CARD_ACCOUNT origination",
+        "risk": "Account inserted for customer being concurrently retired (audit finding on shared lock protocol)",
+        "mitigation": "Enforce row-level FOR UPDATE lock protocol and NOT EXISTS check inside single ACID transaction",
+        "status": "CONTROL_SPECIFIED_FOR_PHASE_4"
+      },
+      {
+        "id": "TM-05",
+        "stride": "Repudiation / Ambiguous Commit",
+        "asset": "CUSTMNT syncpoint & lost terminal acknowledgment (C14, B11)",
+        "risk": "Client retries non-idempotent mutation or loses track of persisted version",
+        "mitigation": "Optimistic ROW_VERSION check + explicit ambiguous-commit status + client reread rule",
+        "status": "CONTROL_SPECIFIED_FOR_PHASE_4"
+      },
+      {
+        "id": "TM-06",
+        "stride": "Denial of Service / Unbounded Agent Loops",
+        "asset": "Autonomous LangGraph multi-agent orchestration",
+        "risk": "Infinite retry loops or runaway MCP tool calls exhausting compute/budget",
+        "mitigation": "Explicit BudgetConfig (max_steps, max_tool_calls) and bounded retry_counts enforced on every graph transition",
+        "status": "MITIGATED"
+      },
+      {
+        "id": "TM-07",
+        "stride": "Elevation / Unauthorized Production Change",
+        "asset": "Target migration execution (Phase 4)",
+        "risk": "Autonomous engine generating/deploying target code without human sign-off",
+        "mitigation": "Mandatory LangGraph interrupt() human approval gate persisted in SQLite checkpoint",
+        "status": "MITIGATED"
+      }
+    ],
+    "open_equivalence_disclaimers": [
+      "GnuCOBOL (cobc) is unavailable on the recorded Windows host; GnuCOBOL compilation/execution is not claimed here.",
+      "Actual IBM MVS/XA mainframe compilation, BMS 3270 hardware MDT/FSET, DB2 RR/CS lock contention, and EBCDIC collation remain open verification gaps."
+    ],
+    "provider_used": "deterministic-offline",
+    "target_migration_implemented": false
+  },
+  "audit_trail": [
+    {
+      "stage": "preflight_integrity",
+      "integrity_ok": true,
+      "timestamp": "2026-11-28T18:52:55.489927+00:00"
+    },
+    {
+      "stage": "discovery",
+      "outcome": "completed",
+      "tool_calls": 7,
+      "tools": [
+        "repo_inventory",
+        "get_dependency_graph",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source"
+      ],
+      "timestamp": "2026-11-28T18:52:56.180712+00:00"
+    },
+    {
+      "stage": "semantics",
+      "outcome": "completed",
+      "tool_calls": 7,
+      "tools": [
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:52:56.208469+00:00"
+    },
+    {
+      "stage": "architecture",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:52:56.213097+00:00"
+    },
+    {
+      "stage": "planning",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:52:56.217330+00:00"
+    },
+    {
+      "stage": "verification",
+      "outcome": "completed",
+      "tool_calls": 3,
+      "tools": [
+        "verify_integrity",
+        "run_baseline_verification",
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:52:57.940490+00:00"
+    },
+    {
+      "stage": "governance",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "verify_integrity"
+      ],
+      "timestamp": "2026-11-28T18:52:57.953510+00:00"
+    },
+    {
+      "stage": "preflight_integrity",
+      "integrity_ok": true,
+      "timestamp": "2026-11-28T18:54:09.652670+00:00"
+    },
+    {
+      "stage": "discovery",
+      "outcome": "completed",
+      "tool_calls": 7,
+      "tools": [
+        "repo_inventory",
+        "get_dependency_graph",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source"
+      ],
+      "timestamp": "2026-11-28T18:54:10.326554+00:00"
+    },
+    {
+      "stage": "semantics",
+      "outcome": "completed",
+      "tool_calls": 7,
+      "tools": [
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "inspect_source",
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:54:10.368525+00:00"
+    },
+    {
+      "stage": "architecture",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:54:10.375757+00:00"
+    },
+    {
+      "stage": "planning",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:54:10.384369+00:00"
+    },
+    {
+      "stage": "verification",
+      "outcome": "completed",
+      "tool_calls": 3,
+      "tools": [
+        "verify_integrity",
+        "run_baseline_verification",
+        "get_evidence"
+      ],
+      "timestamp": "2026-11-28T18:54:12.304203+00:00"
+    },
+    {
+      "stage": "governance",
+      "outcome": "completed",
+      "tool_calls": 1,
+      "tools": [
+        "verify_integrity"
+      ],
+      "timestamp": "2026-11-28T18:54:12.338074+00:00"
+    }
+  ],
+  "mcp_call_count": 21,
+  "mcp_call_log": [
+    {
+      "tool": "verify_integrity",
+      "arguments": {},
+      "transport": "stdio"
+    },
+    {
+      "tool": "repo_inventory",
+      "arguments": {},
+      "transport": "stdio"
+    },
+    {
+      "tool": "get_dependency_graph",
+      "arguments": {
+        "programs": [
+          "CUSTMNT",
+          "DEBTBRW"
+        ]
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/CUSTMNT.cbl",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/DEBTBRW.cbl",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/db2/PORTDDL.sql",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/ims/COLLDB.dbd",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/ims/COLLPSB.psb",
+        "start_line": 1,
+        "end_line": 60
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/CUSTMNT.cbl",
+        "start_line": 1,
+        "end_line": 200
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/CUSTMNT.cbl",
+        "start_line": 201,
+        "end_line": 400
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/DEBTBRW.cbl",
+        "start_line": 1,
+        "end_line": 200
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "legacy/cobol/DEBTBRW.cbl",
+        "start_line": 201,
+        "end_line": 400
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "specifications/functional.md",
+        "start_line": 1,
+        "end_line": 200
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "inspect_source",
+      "arguments": {
+        "path": "specifications/dependencies.md",
+        "start_line": 1,
+        "end_line": 200
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "get_evidence",
+      "arguments": {
+        "artifact": "traceability"
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "get_evidence",
+      "arguments": {
+        "artifact": "audit"
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "get_evidence",
+      "arguments": {
+        "artifact": "traceability"
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "verify_integrity",
+      "arguments": {},
+      "transport": "stdio"
+    },
+    {
+      "tool": "run_baseline_verification",
+      "arguments": {
+        "backend": "simulation"
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "get_evidence",
+      "arguments": {
+        "artifact": "summary"
+      },
+      "transport": "stdio"
+    },
+    {
+      "tool": "verify_integrity",
+      "arguments": {},
+      "transport": "stdio"
+    }
+  ]
+}

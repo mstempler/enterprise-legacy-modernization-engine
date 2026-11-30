@@ -1,0 +1,35 @@
+{
+  "postgresql_acceptance": {
+    "passed": 34,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "cobol_acceptance": {
+    "passed": 34,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "mutations_killed": 7,
+  "mutations_total": 7,
+  "api_checks": {
+    "health": true,
+    "customer": true,
+    "browse": true
+  },
+  "differential_mismatches": 0,
+  "target_trace_operations": 147,
+  "cobol_trace_operations": 147,
+  "frozen_files": 26,
+  "api_cost_usd": 0,
+  "published": false,
+  "phase4_functional_gate": true,
+  "phase5_equivalence_gate": true,
+  "limitations": [
+    "Shared source-derived business logic",
+    "GnuCOBOL with emulated mainframe dependencies",
+    "Finite test coverage, not formal equivalence proof",
+    "API session security hardening remains pending"
+  ]
+}

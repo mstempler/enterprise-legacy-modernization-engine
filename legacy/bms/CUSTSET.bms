@@ -1,0 +1,40 @@
+CUSTSET  DFHMSD TYPE=&SYSPARM,MODE=INOUT,LANG=COBOL,                   X
+               STORAGE=AUTO,TIOAPFX=YES
+CUST     DFHMDI SIZE=(24,80),LINE=1,COLUMN=1
+         DFHMDF POS=(1,2),LENGTH=29,ATTRB=(ASKIP),                     X
+               INITIAL='CONSUMER CUSTOMER MAINTENANCE'
+         DFHMDF POS=(23,2),LENGTH=46,ATTRB=(ASKIP),                    X
+               INITIAL='Enter Read  PF4 Create  PF5 Update  PF6 Delete'
+         DFHMDF POS=(24,2),LENGTH=8,ATTRB=(ASKIP),                     X
+               INITIAL='PF3 Exit'
+         DFHMDF POS=(4,2),LENGTH=11,ATTRB=(ASKIP),                     X
+               INITIAL='Customer ID'
+CID      DFHMDF POS=(4,17),LENGTH=8,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(4,26),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(6,2),LENGTH=4,ATTRB=(ASKIP),                      X
+               INITIAL='Name'
+NAM      DFHMDF POS=(6,17),LENGTH=30,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(6,48),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(7,2),LENGTH=6,ATTRB=(ASKIP),                      X
+               INITIAL='Street'
+ADR      DFHMDF POS=(7,17),LENGTH=32,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(7,50),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(8,2),LENGTH=4,ATTRB=(ASKIP),                      X
+               INITIAL='City'
+CTY      DFHMDF POS=(8,17),LENGTH=20,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(8,38),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(9,2),LENGTH=5,ATTRB=(ASKIP),                      X
+               INITIAL='State'
+STT      DFHMDF POS=(9,17),LENGTH=2,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(9,20),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(10,2),LENGTH=3,ATTRB=(ASKIP),                     X
+               INITIAL='ZIP'
+ZIP      DFHMDF POS=(10,17),LENGTH=5,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(10,23),LENGTH=0,ATTRB=(ASKIP)
+         DFHMDF POS=(11,2),LENGTH=5,ATTRB=(ASKIP),                     X
+               INITIAL='Phone'
+PHN      DFHMDF POS=(11,17),LENGTH=10,ATTRB=(UNPROT,FSET)
+         DFHMDF POS=(11,28),LENGTH=0,ATTRB=(ASKIP)
+MSG      DFHMDF POS=(22,2),LENGTH=76,ATTRB=(ASKIP)
+         DFHMSD TYPE=FINAL
+         END

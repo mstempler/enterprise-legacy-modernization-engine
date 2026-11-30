@@ -1,0 +1,538 @@
+{
+  "frozen_artifacts_verified": 26,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "sqlite": "3.45.3",
+    "cobc": null,
+    "docker_client": {
+      "exit_code": 0,
+      "stdout": "Docker version 27.4.0, build bde2b89",
+      "stderr": "WARNING: Error loading config file: open <LOCAL_HOME>\\.docker\\config.json: Access is denied."
+    },
+    "docker_engine": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "WARNING: Error loading config file: open <LOCAL_HOME>\\.docker\\config.json: Access is denied.\nerror during connect: in the default daemon configuration on Windows, the docker client must be run with elevated privileges to connect: Get \"http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.47/info\": open //./pipe/docker_engine: The system cannot find the file specified.",
+      "operational": false
+    },
+    "wsl_distributions": {
+      "exit_code": 4294967295,
+      "stdout": "Acceso denegado. \r\nC\u00f3digo de error: Wsl/EnumerateDistros/Service/E_ACCESSDENIED",
+      "stderr": ""
+    },
+    "docker_desktop_linux_engine": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "WARNING: Error loading config file: open <LOCAL_HOME>\\.docker\\config.json: Access is denied.\nerror during connect: Get \"http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.47/info\": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+      "operational": false
+    }
+  },
+  "generated_cobol_sha256": {
+    "CUSTMNT": "0802ee58121d501fd474fd3098d8377031c7002589af4e3295fdb8267a6ce851",
+    "DEBTBRW": "d7756d4b1e90fe5f422262bbb238316f11bb49a720b5b2c9686f0506c13f0c87"
+  },
+  "runs": {
+    "python-simulation-with-source-sql": {
+      "seconds": 0.099511,
+      "counts": {
+        "passed": 34,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_B01_retirement_cancellation": {
+          "status": "passed",
+          "seconds": 0.006992
+        },
+        "test_acceptance.Acceptance.test_B02_version_boundary": {
+          "status": "passed",
+          "seconds": 0.003983
+        },
+        "test_acceptance.Acceptance.test_B03_rollback_abend": {
+          "status": "passed",
+          "seconds": 0.003067
+        },
+        "test_acceptance.Acceptance.test_B04_leap_day": {
+          "status": "passed",
+          "seconds": 0.002954
+        },
+        "test_acceptance.Acceptance.test_B05_ims_retry_current_position": {
+          "status": "passed",
+          "seconds": 0.002687
+        },
+        "test_acceptance.Acceptance.test_B06_invalid_history_key": {
+          "status": "passed",
+          "seconds": 0.003006
+        },
+        "test_acceptance.Acceptance.test_B07_inactive_customer": {
+          "status": "passed",
+          "seconds": 0.002452
+        },
+        "test_acceptance.Acceptance.test_B08_input_and_cursor_reset": {
+          "status": "passed",
+          "seconds": 0.003013
+        },
+        "test_acceptance.Acceptance.test_B09_fetch_error_precedence": {
+          "status": "passed",
+          "seconds": 0.002287
+        },
+        "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor": {
+          "status": "passed",
+          "seconds": 0.00289
+        },
+        "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment": {
+          "status": "passed",
+          "seconds": 0.002481
+        },
+        "test_acceptance.Acceptance.test_C01": {
+          "status": "passed",
+          "seconds": 0.002528
+        },
+        "test_acceptance.Acceptance.test_C02": {
+          "status": "passed",
+          "seconds": 0.002412
+        },
+        "test_acceptance.Acceptance.test_C03": {
+          "status": "passed",
+          "seconds": 0.002308
+        },
+        "test_acceptance.Acceptance.test_C04": {
+          "status": "passed",
+          "seconds": 0.002597
+        },
+        "test_acceptance.Acceptance.test_C05": {
+          "status": "passed",
+          "seconds": 0.002599
+        },
+        "test_acceptance.Acceptance.test_C06": {
+          "status": "passed",
+          "seconds": 0.003515
+        },
+        "test_acceptance.Acceptance.test_C07": {
+          "status": "passed",
+          "seconds": 0.003735
+        },
+        "test_acceptance.Acceptance.test_C08": {
+          "status": "passed",
+          "seconds": 0.003194
+        },
+        "test_acceptance.Acceptance.test_C09": {
+          "status": "passed",
+          "seconds": 0.00312
+        },
+        "test_acceptance.Acceptance.test_C10": {
+          "status": "passed",
+          "seconds": 0.002456
+        },
+        "test_acceptance.Acceptance.test_C11": {
+          "status": "passed",
+          "seconds": 0.002914
+        },
+        "test_acceptance.Acceptance.test_C12": {
+          "status": "passed",
+          "seconds": 0.002632
+        },
+        "test_acceptance.Acceptance.test_C13": {
+          "status": "passed",
+          "seconds": 0.002415
+        },
+        "test_acceptance.Acceptance.test_C14": {
+          "status": "passed",
+          "seconds": 0.00266
+        },
+        "test_acceptance.Acceptance.test_D01": {
+          "status": "passed",
+          "seconds": 0.002942
+        },
+        "test_acceptance.Acceptance.test_D02": {
+          "status": "passed",
+          "seconds": 0.002664
+        },
+        "test_acceptance.Acceptance.test_D03": {
+          "status": "passed",
+          "seconds": 0.002676
+        },
+        "test_acceptance.Acceptance.test_D04": {
+          "status": "passed",
+          "seconds": 0.00233
+        },
+        "test_acceptance.Acceptance.test_D05": {
+          "status": "passed",
+          "seconds": 0.002478
+        },
+        "test_acceptance.Acceptance.test_D06": {
+          "status": "passed",
+          "seconds": 0.00243
+        },
+        "test_acceptance.Acceptance.test_D07": {
+          "status": "passed",
+          "seconds": 0.002485
+        },
+        "test_acceptance.Acceptance.test_D08": {
+          "status": "passed",
+          "seconds": 0.002629
+        },
+        "test_acceptance.Acceptance.test_D09": {
+          "status": "passed",
+          "seconds": 0.002797
+        }
+      }
+    },
+    "gnucobol-with-emulated-dependencies": {
+      "reason": "cobc unavailable; GnuCOBOL compilation and execution were not performed",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "error": 0,
+        "skipped": 34
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_B01_retirement_cancellation": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B02_version_boundary": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B03_rollback_abend": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B04_leap_day": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B05_ims_retry_current_position": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B06_invalid_history_key": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B07_inactive_customer": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B08_input_and_cursor_reset": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B09_fetch_error_precedence": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C01": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C02": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C03": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C04": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C05": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C06": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C07": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C08": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C09": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C10": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C11": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C12": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C13": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_C14": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D01": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D02": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D03": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D04": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D05": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D06": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D07": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D08": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        },
+        "test_acceptance.Acceptance.test_D09": {
+          "status": "skipped",
+          "detail": "cobc unavailable"
+        }
+      }
+    }
+  },
+  "mutations": {
+    "stale-write": {
+      "result": "killed",
+      "case": "C06",
+      "seconds": 0.004014,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_C06": {
+          "status": "failed",
+          "detail": "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 88, in test_C06\n    self.assertEqual(self.cm(\"PF5\", \"10000004\", dict(ELENA, city=\"Portland\"), session=second).message,\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     \"RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.\")\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CUSTOMER UPDATED.' != 'RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.'\n- CUSTOMER UPDATED.\n+ RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.\n\n",
+          "seconds": 0.003897
+        }
+      }
+    },
+    "ignore-closed-link": {
+      "result": "killed",
+      "case": "C13",
+      "seconds": 0.003221,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_C13": {
+          "status": "failed",
+          "detail": "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 178, in test_C13\n    self.assertEqual(self.cm(\"PF6\", cid).message, BLOCKED)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'CUSTOMER RETIRED. ID CANNOT BE REUSED.' != 'DELETE BLOCKED: ACCOUNT EXISTS OR REREAD NEEDED.'\n- CUSTOMER RETIRED. ID CANNOT BE REUSED.\n+ DELETE BLOCKED: ACCOUNT EXISTS OR REREAD NEEDED.\n\n",
+          "seconds": 0.003132
+        }
+      }
+    },
+    "due-today": {
+      "result": "killed",
+      "case": "D04",
+      "seconds": 0.004137,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_D04": {
+          "status": "failed",
+          "subtest_details": [
+            "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 243, in test_D04\n    self.assertEqual(screen.message, NO_ACCOUNT)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'PF5 SHOWS THE NEXT COLLECTION EVENT.' != 'ACCOUNT NOT FOUND OR NOT DELINQUENT.'\n- PF5 SHOWS THE NEXT COLLECTION EVENT.\n+ ACCOUNT NOT FOUND OR NOT DELINQUENT.\n\n"
+          ],
+          "seconds": 0.004016
+        }
+      }
+    },
+    "minimum-met": {
+      "result": "killed",
+      "case": "D04",
+      "seconds": 0.004263,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_D04": {
+          "status": "failed",
+          "subtest_details": [
+            "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 243, in test_D04\n    self.assertEqual(screen.message, NO_ACCOUNT)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'NO COLLECTION HISTORY ROOT FOR ACCOUNT.' != 'ACCOUNT NOT FOUND OR NOT DELINQUENT.'\n- NO COLLECTION HISTORY ROOT FOR ACCOUNT.\n+ ACCOUNT NOT FOUND OR NOT DELINQUENT.\n\n"
+          ],
+          "seconds": 0.004112
+        }
+      }
+    },
+    "drop-cents": {
+      "result": "killed",
+      "case": "D05",
+      "seconds": 0.004137,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_D05": {
+          "status": "failed",
+          "detail": "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 249, in test_D05\n    self.assertEqual(tuple(screen.fields[k] for k in keys), (\"Victor Hale\", \"99999999999.99\", \"1000.00\", \"10.05\"))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Tuples differ: ('Victor Hale', '99999999999.00', '1000.00', '10.05') != ('Victor Hale', '99999999999.99', '1000.00', '10.05')\n\nFirst differing element 1:\n'99999999999.00'\n'99999999999.99'\n\n- ('Victor Hale', '99999999999.00', '1000.00', '10.05')\n?                              ^^\n\n+ ('Victor Hale', '99999999999.99', '1000.00', '10.05')\n?                              ^^\n\n",
+          "seconds": 0.004028
+        }
+      }
+    },
+    "future-event": {
+      "result": "killed",
+      "case": "D02",
+      "seconds": 0.004269,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_D02": {
+          "status": "failed",
+          "detail": "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 226, in test_D02\n    self.assertEqual(screen.message, END)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'PF5 SHOWS THE NEXT COLLECTION EVENT.' != 'NO MORE COLLECTION EVENTS AS OF BUSINESS DATE.'\n- PF5 SHOWS THE NEXT COLLECTION EVENT.\n+ NO MORE COLLECTION EVENTS AS OF BUSINESS DATE.\n\n",
+          "seconds": 0.004168
+        }
+      }
+    },
+    "commit-on-rollback": {
+      "result": "killed",
+      "case": "C14",
+      "seconds": 0.008079,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "tests": {
+        "test_acceptance.Acceptance.test_C14": {
+          "status": "failed",
+          "subtest_details": [
+            "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 195, in test_C14\n    self.assertEqual(self.cm(\"Enter\", cid).fields, dict(expected, customer_id=cid))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'customer_id': '10000004', 'full_name': 'E[113 chars]194'} != {'full_name': 'Elena Frost', 'street': '26 [113 chars]004'}\n  {'city': 'Salem',\n   'customer_id': '10000004',\n   'full_name': 'Elena Frost',\n-  'phone': '5035550194',\n?                    ^\n\n+  'phone': '5035550104',\n?                    ^\n\n   'state_cd': 'OR',\n   'street': '26 Ash Street',\n   'zip_code': '97301'}\n",
+            "Traceback (most recent call last):\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 196, in test_C14\n    self.expect_row(cid, expected, \"Y\", version)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_HOME>\\Documents\\mainframe-modernization\\tests\\reference\\test_acceptance.py\", line 38, in expect_row\n    self.assertEqual(self.ref.stored(cid), dict(contact, customer_id=cid,\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                                active_cd=active, row_version=version))\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'customer_id': '10000004', 'full_name': 'E[149 chars]': 9} != {'full_name': 'Elena Frost', 'street': '26 [149 chars]': 8}\n  {'active_cd': 'Y',\n   'city': 'Salem',\n   'customer_id': '10000004',\n   'full_name': 'Elena Frost',\n   'phone': '5035550194',\n-  'row_version': 9,\n?                 ^\n\n+  'row_version': 8,\n?                 ^\n\n   'state_cd': 'OR',\n   'street': '26 Ash Street',\n   'zip_code': '97301'}\n"
+          ],
+          "seconds": 0.007923
+        }
+      }
+    }
+  },
+  "requirements": {
+    "python-simulation-with-source-sql": {
+      "acceptance_executed_and_passed": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "acceptance_not_passed": [],
+      "supplemental_passed": [
+        "B01_retirement_cancellation",
+        "B02_version_boundary",
+        "B03_rollback_abend",
+        "B04_leap_day",
+        "B05_ims_retry_current_position",
+        "B06_invalid_history_key",
+        "B07_inactive_customer",
+        "B08_input_and_cursor_reset",
+        "B09_fetch_error_precedence",
+        "B10_next_account_insert_below_anchor",
+        "B11_lost_commit_acknowledgment"
+      ]
+    },
+    "gnucobol-with-emulated-dependencies": {
+      "acceptance_executed_and_passed": [],
+      "acceptance_not_passed": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "supplemental_passed": []
+    }
+  }
+}

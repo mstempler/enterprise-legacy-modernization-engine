@@ -1,0 +1,107 @@
+name: Legacy Modernization Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build reference and release
+        run: |
+          docker build -t legacy-reference -f reference/Dockerfile .
+          docker build -t modernization-release:local -f modernization-v2/Dockerfile.release .
+
+      - name: Full validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/equivalence evidence/ci
+          docker network create --internal validation-net
+          trap 'docker rm -f validation-db || true; docker network rm validation-net || true' EXIT
+
+          start_db() {
+            docker run -d --name validation-db \
+              --network validation-net \
+              -e POSTGRES_USER=validation \
+              -e POSTGRES_PASSWORD=local_only \
+              -e POSTGRES_DB=validation postgres:16-alpine
+          }
+
+          reset_db() {
+            docker rm -f validation-db
+            start_db
+          }
+
+          run_target() {
+            docker run --rm --network validation-net \
+              --read-only --cap-drop ALL \
+              --security-opt no-new-privileges \
+              --tmpfs /tmp:rw,size=128m \
+              -e PYTHONDONTWRITEBYTECODE=1 \
+              -e PYTHONPATH=/app:/repo \
+              -e DATABASE_URL=postgresql://validation:local_only@validation-db:5432/validation \
+              -v "$PWD:/repo:ro" \
+              --entrypoint python modernization-release:local \
+              "/repo/scripts/$1" "${@:2}"
+          }
+
+          start_db
+
+          run_target recovery_security.py > evidence/ci/security.json
+
+          reset_db
+
+          run_target recovery_equivalence.py postgresql \
+            > evidence/equivalence/postgresql.json
+
+          docker run --rm --network none \
+            --read-only --cap-drop ALL \
+            --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -e PYTHONPATH=/repo \
+            -v "$PWD:/repo:ro" \
+            -w /repo --entrypoint python3 legacy-reference \
+            /repo/scripts/recovery_equivalence.py cobol \
+            > evidence/equivalence/cobol.json
+
+          python3 scripts/recovery_compare.py
+
+          reset_db
+
+          run_target recovery_benchmarks.py > evidence/ci/benchmarks.json
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          def read(path):
+              return json.loads(Path(path).read_text())
+          s = read("evidence/equivalence/summary.json")
+          assert s["phase4_functional_gate"]
+          assert s["phase5_equivalence_gate"]
+          assert s["mutations_killed"] == 7
+          assert s["differential_mismatches"] == 0
+          assert s["frozen_files"] == 26
+          security = read("evidence/ci/security.json")
+          assert security["status"] == "passed"
+          bench = read("evidence/ci/benchmarks.json")
+          assert bench["concurrent_write"]["passed"]
+          assert all(x["errors"] == 0 for x in bench["benchmarks"].values())
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modernization-evidence
+          path: |
+            evidence/ci/
+            evidence/equivalence/

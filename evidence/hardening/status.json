@@ -1,0 +1,108 @@
+{
+  "phase6_local_gate": true,
+  "security": {
+    "status": "passed",
+    "checks": {
+      "database_health": true,
+      "unique_session_tokens": true,
+      "customer_read": true,
+      "customer_found": true,
+      "unknown_session": true,
+      "transaction_isolation": true,
+      "forged_position_rejected": true,
+      "unknown_contact_field_rejected": true,
+      "oversized_input_rejected": true,
+      "fault_injection_rejected": true,
+      "mutation_injection_rejected": true,
+      "browse": true,
+      "decimal_precision": true,
+      "unread_session_cannot_update": true,
+      "authorized_session_update": true,
+      "session_close": true,
+      "closed_session_rejected": true,
+      "expired_session_rejected": true
+    },
+    "passed": 18,
+    "total": 18,
+    "limitations": [
+      "Single-process in-memory sessions",
+      "Bearer session tokens are not identity authentication",
+      "Global lock serializes API transactions",
+      "Production deployment requires authentication, TLS and rate limiting"
+    ]
+  },
+  "equivalence": {
+    "postgresql_acceptance": {
+      "passed": 34,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "cobol_acceptance": {
+      "passed": 34,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "mutations_killed": 7,
+    "mutations_total": 7,
+    "api_checks": {
+      "health": true,
+      "customer": true,
+      "browse": true
+    },
+    "differential_mismatches": 0,
+    "target_trace_operations": 147,
+    "cobol_trace_operations": 147,
+    "frozen_files": 26,
+    "api_cost_usd": 0,
+    "published": false,
+    "phase4_functional_gate": true,
+    "phase5_equivalence_gate": true,
+    "limitations": [
+      "Shared source-derived business logic",
+      "GnuCOBOL with emulated mainframe dependencies",
+      "Finite test coverage, not formal equivalence proof",
+      "API session security hardening remains pending"
+    ]
+  },
+  "benchmarks": {
+    "environment": "local Docker / PostgreSQL / FastAPI TestClient",
+    "network_latency_included": false,
+    "production_capacity_claim": false,
+    "benchmarks": {
+      "customer_read": {
+        "requests": 250,
+        "errors": 0,
+        "p50_ms": 15.797,
+        "p95_ms": 21.71,
+        "p99_ms": 27.312,
+        "max_ms": 28.81,
+        "requests_per_second": 60.81
+      },
+      "delinquency_browse": {
+        "requests": 250,
+        "errors": 0,
+        "p50_ms": 19.857,
+        "p95_ms": 30.639,
+        "p99_ms": 35.415,
+        "max_ms": 48.153,
+        "requests_per_second": 46.32
+      }
+    },
+    "concurrent_write": {
+      "responses": [
+        "RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.",
+        "CUSTOMER UPDATED."
+      ],
+      "final_version": 8,
+      "final_phone": "5035550195",
+      "passed": true
+    }
+  },
+  "ci_full_gate_configured": true,
+  "remote_ci_executed": false,
+  "executive_summary_prepared": true,
+  "published": false,
+  "api_cost_usd": 0
+}

@@ -1,0 +1,8 @@
+customer_id,full_name,street,city,state_cd,zip_code,phone,active_cd,row_version
+10000001,Nora Ellison,18 Cedar Lane,Fairview,OH,44022,2165550101,Y,3
+10000002,Victor Hale,72 Birch Avenue,Madison,WI,53703,6085550102,Y,1
+10000003,Iris Mercer,5 Wren Road,Albany,NY,12207,5185550103,Y,1
+10000004,Elena Frost,26 Ash Street,Salem,OR,97301,5035550104,Y,7
+10000005,Ruth Calder,9 Alder Way,Boulder,CO,80302,3035550105,Y,1
+10000006,Tomas Vale,10 Linden Lane,Hartford,CT,06103,8605550106,N,4
+10000007,Mara Lane,11 Maple Avenue,Austin,TX,78701,5125550107,Y,999999999

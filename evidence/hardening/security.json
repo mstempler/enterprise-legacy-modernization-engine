@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "checks": {
+    "database_health": true,
+    "unique_session_tokens": true,
+    "customer_read": true,
+    "customer_found": true,
+    "unknown_session": true,
+    "transaction_isolation": true,
+    "forged_position_rejected": true,
+    "unknown_contact_field_rejected": true,
+    "oversized_input_rejected": true,
+    "fault_injection_rejected": true,
+    "mutation_injection_rejected": true,
+    "browse": true,
+    "decimal_precision": true,
+    "unread_session_cannot_update": true,
+    "authorized_session_update": true,
+    "session_close": true,
+    "closed_session_rejected": true,
+    "expired_session_rejected": true
+  },
+  "passed": 18,
+  "total": 18,
+  "limitations": [
+    "Single-process in-memory sessions",
+    "Bearer session tokens are not identity authentication",
+    "Global lock serializes API transactions",
+    "Production deployment requires authentication, TLS and rate limiting"
+  ]
+}

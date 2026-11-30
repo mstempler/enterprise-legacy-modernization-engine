@@ -1,0 +1,911 @@
+{
+  "plan_version": "1.0.0",
+  "status": "PROPOSED_PENDING_HUMAN_APPROVAL",
+  "target_implementation_started": false,
+  "waves": [
+    {
+      "wave_id": "W0",
+      "title": "Baseline Freeze & Contract Test Harness Readiness",
+      "target_scope": [
+        "SHARED",
+        "CUSTMNT",
+        "DEBTBRW"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "Verified SHA-256 frozen baseline (26 files)",
+        "JSON contract schema validation and deterministic 1988-12-30 clock injection",
+        "MCP read-only verification gate integrated into CI"
+      ],
+      "acceptance_cases": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "supplemental_cases": [
+        "B01_retirement_cancellation",
+        "B02_version_boundary",
+        "B03_rollback_abend",
+        "B04_leap_day",
+        "B05_ims_retry_current_position",
+        "B06_invalid_history_key",
+        "B07_inactive_customer",
+        "B08_input_and_cursor_reset",
+        "B09_fetch_error_precedence",
+        "B10_next_account_insert_below_anchor",
+        "B11_lost_commit_acknowledgment"
+      ],
+      "rollback_trigger": "Any SHA-256 mismatch or baseline acceptance/mutation regression",
+      "exit_criteria": "34/34 reference tests pass and 7/7 mutations killed prior to any target code"
+    },
+    {
+      "wave_id": "W1",
+      "title": "Target Relational Schema, Constraints & Golden Data Migration",
+      "target_scope": [
+        "PORT.CUSTOMER",
+        "PORT.CARD_ACCOUNT",
+        "COLLDB"
+      ],
+      "dependencies": [
+        "W0"
+      ],
+      "deliverables": [
+        "Target PostgreSQL DDL preserving CHAR(8) IDs, CHAR(5) ZIP, DECIMAL(13,2), ACTIVE_CD, ROW_VERSION",
+        "Check constraints strengthening legacy writer invariants (positive sequence, valid states O/C and Y/N)",
+        "Collection root & event schema preserving (ACCOUNT_ID, EVENT_DATE, EVENT_SEQUENCE) uniqueness",
+        "Shared lock protocol specification for account origination vs customer retirement"
+      ],
+      "acceptance_cases": [
+        "C02",
+        "C08",
+        "C13",
+        "D01",
+        "D03",
+        "D05"
+      ],
+      "supplemental_cases": [
+        "B06_invalid_history_key",
+        "B07_inactive_customer"
+      ],
+      "rollback_trigger": "Loss of leading zeros, decimal truncation on 99999999999.99, or sequence collision",
+      "exit_criteria": "100% golden fixture row parity and foreign-key/sequence invariant checks pass"
+    },
+    {
+      "wave_id": "W2",
+      "title": "CUSTMNT (CMNT) Service & Optimistic Concurrency Implementation",
+      "target_scope": [
+        "CUSTMNT"
+      ],
+      "dependencies": [
+        "W1"
+      ],
+      "deliverables": [
+        "Customer CRUD & logical retirement service matching CUSTMNT paragraphs",
+        "Syntactic contact validation (ID, required fields, state, ZIP, phone exchange 2-9)",
+        "Optimistic ROW_VERSION check, version cap 999,999,999 guard, and two-step retire confirmation",
+        "Closed-account retirement guard and explicit rollback/uncertain-commit response mapping"
+      ],
+      "acceptance_cases": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "supplemental_cases": [
+        "B01_retirement_cancellation",
+        "B02_version_boundary",
+        "B03_rollback_abend",
+        "B11_lost_commit_acknowledgment"
+      ],
+      "rollback_trigger": "Any stale update overwrite, retired-ID reuse, or closed-account deletion",
+      "exit_criteria": "All C01-C14 and B01-B03, B11 cases pass parity against Reference oracle"
+    },
+    {
+      "wave_id": "W3",
+      "title": "DEBTBRW (DBRW) Delinquency Browse & Collection History Implementation",
+      "target_scope": [
+        "DEBTBRW"
+      ],
+      "dependencies": [
+        "W1"
+      ],
+      "deliverables": [
+        "Delinquency eligibility query (active customer, state O, balance > 0, paid < min, due < business_date)",
+        "Delinquency band calculator (01-29, 30-59, 60-89, 90+ DAYS LATE) including leap-day calendar days",
+        "Keyset account pagination and chronological history advance with <= business_date filtering",
+        "Degraded history isolation preserving DB2 summary when collection store errors"
+      ],
+      "acceptance_cases": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "supplemental_cases": [
+        "B04_leap_day",
+        "B05_ims_retry_current_position",
+        "B06_invalid_history_key",
+        "B07_inactive_customer",
+        "B08_input_and_cursor_reset",
+        "B09_fetch_error_precedence",
+        "B10_next_account_insert_below_anchor"
+      ],
+      "rollback_trigger": "Due-today false positive, future event leak, or decimal rounding discrepancy",
+      "exit_criteria": "All D01-D09 and B04-B10 cases pass parity against expected-browse.csv & Reference"
+    },
+    {
+      "wave_id": "W4",
+      "title": "Dual-Run Differential Verification & Mutation Testing",
+      "target_scope": [
+        "CUSTMNT",
+        "DEBTBRW"
+      ],
+      "dependencies": [
+        "W2",
+        "W3"
+      ],
+      "deliverables": [
+        "Differential replay harness comparing target API responses against reference/contract.schema.json",
+        "Fault-injection suite covering DB2 SQLCODEs, commit uncertainty, rollback failure, and IMS status codes",
+        "Target mutation suite verifying stale-write, closed-link, due-today, minimum-met, cents, future-event, rollback kills"
+      ],
+      "acceptance_cases": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "supplemental_cases": [
+        "B01_retirement_cancellation",
+        "B02_version_boundary",
+        "B03_rollback_abend",
+        "B04_leap_day",
+        "B05_ims_retry_current_position",
+        "B06_invalid_history_key",
+        "B07_inactive_customer",
+        "B08_input_and_cursor_reset",
+        "B09_fetch_error_precedence",
+        "B10_next_account_insert_below_anchor",
+        "B11_lost_commit_acknowledgment"
+      ],
+      "rollback_trigger": "Differential mismatch on any contract field, message, or persisted row state",
+      "exit_criteria": "Zero differential mismatches across all 34 tests + 7/7 target mutations killed"
+    },
+    {
+      "wave_id": "W5",
+      "title": "Controlled Strangler Cutover & Mainframe Verification Sign-Off",
+      "target_scope": [
+        "CUSTMNT",
+        "DEBTBRW"
+      ],
+      "dependencies": [
+        "W4"
+      ],
+      "deliverables": [
+        "Canary routing for DBRW (read-only) followed by CMNT (read/write) with shared lock coordination",
+        "Reconciliation audit verifying zero retired-ID reuse or cross-store anomalies",
+        "Explicit resolution/acceptance of open mainframe gaps (EBCDIC collation, CICS 3270 MDT/FSET, GnuCOBOL/mainframe run)"
+      ],
+      "acceptance_cases": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "supplemental_cases": [
+        "B01_retirement_cancellation",
+        "B02_version_boundary",
+        "B03_rollback_abend",
+        "B04_leap_day",
+        "B05_ims_retry_current_position",
+        "B06_invalid_history_key",
+        "B07_inactive_customer",
+        "B08_input_and_cursor_reset",
+        "B09_fetch_error_precedence",
+        "B10_next_account_insert_below_anchor",
+        "B11_lost_commit_acknowledgment"
+      ],
+      "rollback_trigger": "Reconciliation drift or elevated latency/error rate at cutover boundary",
+      "exit_criteria": "Human governance sign-off and production parity audit passed"
+    }
+  ],
+  "traceability_summary": {
+    "total_business_rules_mapped": 10,
+    "acceptance_cases_covered": 23,
+    "supplemental_cases_covered": 11
+  },
+  "traceability_matrix": [
+    {
+      "case_id": "C01",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "READ-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-01"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C01"
+    },
+    {
+      "case_id": "C02",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "CREATE-CUSTOMER",
+        "REMEMBER-VERSION"
+      ],
+      "business_rules": [
+        "BR-CMNT-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C02"
+    },
+    {
+      "case_id": "C03",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "CREATE-CUSTOMER",
+        "ROLLBACK-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C03"
+    },
+    {
+      "case_id": "C04",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "CHECK-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C04"
+    },
+    {
+      "case_id": "C05",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "REQUIRE-VERSION"
+      ],
+      "business_rules": [
+        "BR-CMNT-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C05"
+    },
+    {
+      "case_id": "C06",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "CHECK-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C06"
+    },
+    {
+      "case_id": "C07",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "REQUEST-DELETE",
+        "DELETE-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-05"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C07"
+    },
+    {
+      "case_id": "C08",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DELETE-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-05"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C08"
+    },
+    {
+      "case_id": "C09",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "VALIDATE-CONTACT"
+      ],
+      "business_rules": [
+        "BR-CMNT-03"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C09"
+    },
+    {
+      "case_id": "C10",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "READ-CUSTOMER",
+        "CLEAR-CONTACT"
+      ],
+      "business_rules": [
+        "BR-CMNT-01"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C10"
+    },
+    {
+      "case_id": "C11",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "REQUEST-DELETE"
+      ],
+      "business_rules": [
+        "BR-CMNT-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C11"
+    },
+    {
+      "case_id": "C12",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "REQUEST-DELETE",
+        "DELETE-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-05"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C12"
+    },
+    {
+      "case_id": "C13",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DELETE-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-05"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C13"
+    },
+    {
+      "case_id": "C14",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "FAIL-WRITE",
+        "COMMIT-CHANGE",
+        "ROLLBACK-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-06"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_C14"
+    },
+    {
+      "case_id": "D01",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "START-ACCOUNT",
+        "FORMAT-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-01",
+        "BR-DBRW-02",
+        "BR-DBRW-03"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D01"
+    },
+    {
+      "case_id": "D02",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT",
+        "FORMAT-EVENT"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D02"
+    },
+    {
+      "case_id": "D03",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-HISTORY",
+        "NO-MORE-EVENTS"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D03"
+    },
+    {
+      "case_id": "D04",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "FIND-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-01"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D04"
+    },
+    {
+      "case_id": "D05",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FORMAT-ACCOUNT",
+        "GET-NEXT-EVENT"
+      ],
+      "business_rules": [
+        "BR-DBRW-01",
+        "BR-DBRW-03"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D05"
+    },
+    {
+      "case_id": "D06",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT",
+        "FORMAT-EVENT"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D06"
+    },
+    {
+      "case_id": "D07",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "FIND-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-01"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D07"
+    },
+    {
+      "case_id": "D08",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "READ-HISTORY",
+        "REPORT-IMS"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D08"
+    },
+    {
+      "case_id": "D09",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FIND-ACCOUNT",
+        "REPORT-SQL"
+      ],
+      "business_rules": [
+        "BR-DBRW-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_D09"
+    },
+    {
+      "case_id": "B01_retirement_cancellation",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "PROCESS-INPUT",
+        "DISPATCH-REQUEST"
+      ],
+      "business_rules": [
+        "BR-CMNT-05"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B01_retirement_cancellation"
+    },
+    {
+      "case_id": "B02_version_boundary",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER"
+      ],
+      "business_rules": [
+        "BR-CMNT-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B02_version_boundary"
+    },
+    {
+      "case_id": "B03_rollback_abend",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "ROLLBACK-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-06"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B03_rollback_abend"
+    },
+    {
+      "case_id": "B04_leap_day",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "FORMAT-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-01",
+        "BR-DBRW-03"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B04_leap_day"
+    },
+    {
+      "case_id": "B05_ims_retry_current_position",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-HISTORY",
+        "GET-NEXT-EVENT"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B05_ims_retry_current_position"
+    },
+    {
+      "case_id": "B06_invalid_history_key",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT"
+      ],
+      "business_rules": [
+        "BR-DBRW-04"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B06_invalid_history_key"
+    },
+    {
+      "case_id": "B07_inactive_customer",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE"
+      ],
+      "business_rules": [
+        "BR-DBRW-01"
+      ],
+      "migration_waves": [
+        "W0",
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B07_inactive_customer"
+    },
+    {
+      "case_id": "B08_input_and_cursor_reset",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "PROCESS-INPUT",
+        "DISPATCH-REQUEST"
+      ],
+      "business_rules": [
+        "BR-DBRW-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B08_input_and_cursor_reset"
+    },
+    {
+      "case_id": "B09_fetch_error_precedence",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FIND-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B09_fetch_error_precedence"
+    },
+    {
+      "case_id": "B10_next_account_insert_below_anchor",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "START-ACCOUNT"
+      ],
+      "business_rules": [
+        "BR-DBRW-02"
+      ],
+      "migration_waves": [
+        "W0",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor"
+    },
+    {
+      "case_id": "B11_lost_commit_acknowledgment",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "MAIN-LOGIC",
+        "COMMIT-CHANGE"
+      ],
+      "business_rules": [
+        "BR-CMNT-06"
+      ],
+      "migration_waves": [
+        "W0",
+        "W2",
+        "W4",
+        "W5"
+      ],
+      "acceptance_test": "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment"
+    }
+  ],
+  "provider_used": "deterministic-offline"
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline reference replay input and output",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "customerId": {
+      "type": "string",
+      "maxLength": 8,
+      "pattern": "^[ -~]*$"
+    },
+    "accountId": {
+      "type": "string",
+      "maxLength": 8,
+      "pattern": "^[ -~]*$"
+    },
+    "money": {
+      "type": "string",
+      "pattern": "^-?[0-9]{1,11}\\.[0-9]{2}$"
+    },
+    "transaction": {
+      "enum": [
+        "CMNT",
+        "DBRW"
+      ]
+    },
+    "terminal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[ -~]*$"
+        },
+        "street": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[ -~]*$"
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[ -~]*$"
+        },
+        "state_cd": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[ -~]*$"
+        },
+        "zip_code": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^[ -~]*$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[ -~]*$"
+        }
+      }
+    },
+    "sqlFailure": {
+      "type": "integer",
+      "minimum": -999999999,
+      "maximum": -1
+    },
+    "imsFailure": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{2}$"
+    },
+    "faults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cics.receive": {
+          "enum": [
+            "MAPFAIL",
+            "IO"
+          ]
+        },
+        "cics.commit": {
+          "enum": [
+            "rejected",
+            "committed"
+          ]
+        },
+        "cics.rollback": {
+          "const": "IO"
+        },
+        "db2.read": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.create": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.update": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.retire": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.open": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.fetch": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "db2.close": {
+          "$ref": "#/$defs/sqlFailure"
+        },
+        "ims.schedule": {
+          "$ref": "#/$defs/imsFailure"
+        },
+        "ims.gu": {
+          "$ref": "#/$defs/imsFailure"
+        },
+        "ims.gnp": {
+          "$ref": "#/$defs/imsFailure"
+        },
+        "cics.send": {
+          "const": "IO"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "business_date": {
+          "$ref": "#/$defs/date"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transaction",
+        "session",
+        "key"
+      ],
+      "properties": {
+        "transaction": {
+          "$ref": "#/$defs/transaction"
+        },
+        "session": {
+          "$ref": "#/$defs/terminal"
+        },
+        "key": {
+          "enum": [
+            "Enter",
+            "PF3",
+            "PF4",
+            "PF5",
+            "PF6",
+            "PF7",
+            "PF8",
+            "CLEAR"
+          ]
+        },
+        "customer_id": {
+          "$ref": "#/$defs/customerId"
+        },
+        "account_id": {
+          "$ref": "#/$defs/accountId"
+        },
+        "contact": {
+          "$ref": "#/$defs/contact"
+        },
+        "faults": {
+          "$ref": "#/$defs/faults"
+        }
+      },
+      "if": {
+        "properties": {
+          "transaction": {
+            "const": "CMNT"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "account_id"
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "customer_id"
+              ]
+            },
+            {
+              "required": [
+                "contact"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "screenFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "$ref": "#/$defs/customerId"
+        },
+        "account_id": {
+          "$ref": "#/$defs/accountId"
+        },
+        "full_name": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "street": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "state_cd": {
+          "type": "string",
+          "maxLength": 2
+        },
+        "zip_code": {
+          "type": "string",
+          "maxLength": 5
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "balance_usd": {
+          "$ref": "#/$defs/money"
+        },
+        "minimum_usd": {
+          "$ref": "#/$defs/money"
+        },
+        "paid_usd": {
+          "$ref": "#/$defs/money"
+        },
+        "due_date": {
+          "$ref": "#/$defs/date"
+        },
+        "business_date": {
+          "$ref": "#/$defs/date"
+        },
+        "days_late": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "delinquency": {
+          "enum": [
+            "01-29 DAYS LATE",
+            "30-59 DAYS LATE",
+            "60-89 DAYS LATE",
+            "90+ DAYS LATE"
+          ]
+        },
+        "event_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "event_action": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "event_outcome": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "event_note": {
+          "type": "string",
+          "maxLength": 56
+        }
+      }
+    },
+    "customerPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer_id",
+        "version",
+        "armed"
+      ],
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "pattern": "^([0-9]{8})?$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999
+        },
+        "armed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "browsePosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account_id",
+        "event_key"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^([0-9]{8})?$"
+        },
+        "event_key": {
+          "type": "string",
+          "pattern": "^([0-9]{16})?$"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "business_date",
+        "results"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "python-simulation-with-source-sql",
+            "gnucobol-with-emulated-dependencies"
+          ]
+        },
+        "business_date": {
+          "$ref": "#/$defs/date"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "transaction",
+              "session",
+              "message",
+              "fields",
+              "abend",
+              "ended",
+              "position"
+            ],
+            "properties": {
+              "transaction": {
+                "$ref": "#/$defs/transaction"
+              },
+              "session": {
+                "$ref": "#/$defs/terminal"
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 76
+              },
+              "fields": {
+                "$ref": "#/$defs/screenFields"
+              },
+              "abend": {
+                "enum": [
+                  "",
+                  "CMRB"
+                ]
+              },
+              "ended": {
+                "type": "boolean"
+              },
+              "position": {
+                "type": "object"
+              }
+            },
+            "if": {
+              "properties": {
+                "transaction": {
+                  "const": "CMNT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "position": {
+                  "$ref": "#/$defs/customerPosition"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "position": {
+                  "$ref": "#/$defs/browsePosition"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

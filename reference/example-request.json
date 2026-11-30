@@ -1,0 +1,8 @@
+{
+  "business_date": "1988-12-30",
+  "steps": [
+    {"transaction": "CMNT", "session": "customer-1", "key": "Enter", "customer_id": "10000001"},
+    {"transaction": "DBRW", "session": "browse-1", "key": "Enter", "account_id": "20000001"},
+    {"transaction": "DBRW", "session": "browse-1", "key": "PF5", "account_id": "20000001"}
+  ]
+}

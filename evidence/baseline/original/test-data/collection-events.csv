@@ -1,0 +1,9 @@
+account_id,event_date,event_sequence,event_action,event_outcome,event_note
+20000001,1988-12-29,00000001,CALL,NO ANSWER,No contact on first attempt
+20000001,1988-12-29,00000002,LETTER,NOTICE MAILED,First reminder sent
+20000001,1988-12-30,00000001,CALL,PROMISE TO PAY,Customer stated payment on January 3
+20000001,1989-01-02,00000001,CALL,NO ANSWER,Future event for the reference date
+20000004,1988-11-15,00000001,CALL,WRONG NUMBER,Phone verification requested
+20000007,1988-11-01,00000001,CALL,CONTACT MADE,Reviewed past-due amount
+20000007,1988-12-10,00000001,LETTER,NOTICE MAILED,Second reminder sent
+20000008,1988-12-15,00000001,LETTER,NOTICE MAILED,Ineligible account control

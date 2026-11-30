@@ -1,0 +1,461 @@
+{
+  "programs_scope": [
+    "CUSTMNT",
+    "DEBTBRW"
+  ],
+  "summary": {
+    "node_count": 28,
+    "edge_count": 41,
+    "shared_data_stores": [
+      "PORT.CUSTOMER",
+      "PORT.CARD_ACCOUNT",
+      "COLLDB"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "CUSTSET",
+      "kind": "bms_mapset",
+      "maps": [
+        "CUST"
+      ],
+      "source": "legacy/bms/CUSTSET.bms"
+    },
+    {
+      "id": "DEBTSET",
+      "kind": "bms_mapset",
+      "maps": [
+        "DEBT"
+      ],
+      "source": "legacy/bms/DEBTSET.bms"
+    },
+    {
+      "id": "ABEND:CMRB",
+      "kind": "cics_abend"
+    },
+    {
+      "id": "DFHAID",
+      "kind": "cics_copybook",
+      "source": "CICS.COPYLIB"
+    },
+    {
+      "id": "CICS_SYNCPOINT",
+      "kind": "cics_service"
+    },
+    {
+      "id": "CMNT",
+      "kind": "cics_transaction",
+      "program": "CUSTMNT"
+    },
+    {
+      "id": "DBRW",
+      "kind": "cics_transaction",
+      "program": "DEBTBRW"
+    },
+    {
+      "id": "CUSTMNT",
+      "kind": "cobol_program",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "line_count": 356
+    },
+    {
+      "id": "DEBTBRW",
+      "kind": "cobol_program",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "line_count": 317
+    },
+    {
+      "id": "CARDHOST",
+      "kind": "copybook",
+      "field_count": 8,
+      "source": "legacy/copybooks/CARDHOST.cpy"
+    },
+    {
+      "id": "COLLSEG",
+      "kind": "copybook",
+      "field_count": 9,
+      "source": "legacy/copybooks/COLLSEG.cpy"
+    },
+    {
+      "id": "CUSTHOST",
+      "kind": "copybook",
+      "field_count": 8,
+      "source": "legacy/copybooks/CUSTHOST.cpy"
+    },
+    {
+      "id": "SQLCA",
+      "kind": "db2_copybook",
+      "source": "DB2.DSNSAMP"
+    },
+    {
+      "id": "PORT.CARDCUST",
+      "kind": "db2_index",
+      "unique": false,
+      "source": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "id": "PORT.CARDPK",
+      "kind": "db2_index",
+      "unique": true,
+      "source": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "id": "PORT.CUSTPK",
+      "kind": "db2_index",
+      "unique": true,
+      "source": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "id": "PLAN:CUSTMNT",
+      "kind": "db2_plan",
+      "isolation": "RR",
+      "source": "legacy/jcl/DB2SETUP.jcl"
+    },
+    {
+      "id": "PLAN:DEBTBRW",
+      "kind": "db2_plan",
+      "isolation": "CS",
+      "source": "legacy/jcl/DB2SETUP.jcl"
+    },
+    {
+      "id": "PORT.CARD_ACCOUNT",
+      "kind": "db2_table",
+      "source": "legacy/db2/PORTDDL.sql",
+      "columns": 1
+    },
+    {
+      "id": "PORT.CUSTOMER",
+      "kind": "db2_table",
+      "source": "legacy/db2/PORTDDL.sql",
+      "columns": 1
+    },
+    {
+      "id": "COLLDB",
+      "kind": "ims_dbd",
+      "access": "HDAM",
+      "source": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "id": "COLLPSB",
+      "kind": "ims_psb",
+      "procopt": "G",
+      "keylen": 24,
+      "source": "legacy/ims/COLLPSB.psb"
+    },
+    {
+      "id": "COLLACCT",
+      "kind": "ims_segment",
+      "bytes": 8,
+      "source": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "id": "COLLEVNT",
+      "kind": "ims_segment",
+      "bytes": 104,
+      "source": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "id": "PORTBLD",
+      "kind": "jcl_job",
+      "source": "legacy/jcl/BUILD.jcl",
+      "step_count": 6
+    },
+    {
+      "id": "PORTDB2",
+      "kind": "jcl_job",
+      "source": "legacy/jcl/DB2SETUP.jcl",
+      "step_count": 2
+    },
+    {
+      "id": "PORTIMS",
+      "kind": "jcl_job",
+      "source": "legacy/jcl/IMSGEN.jcl",
+      "step_count": 5
+    },
+    {
+      "id": "PORTMAP",
+      "kind": "jcl_job",
+      "source": "legacy/jcl/MAPS.jcl",
+      "step_count": 5
+    }
+  ],
+  "edges": [
+    {
+      "source": "PORT.CARD_ACCOUNT",
+      "target": "PORT.CUSTOMER",
+      "relation": "FOREIGN_KEY_REFERENCES",
+      "evidence_file": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "source": "PORT.CUSTPK",
+      "target": "PORT.CUSTOMER",
+      "relation": "INDEXES",
+      "evidence_file": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "source": "PORT.CARDPK",
+      "target": "PORT.CARD_ACCOUNT",
+      "relation": "INDEXES",
+      "evidence_file": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "source": "PORT.CARDCUST",
+      "target": "PORT.CARD_ACCOUNT",
+      "relation": "INDEXES",
+      "evidence_file": "legacy/db2/PORTDDL.sql"
+    },
+    {
+      "source": "COLLDB",
+      "target": "COLLACCT",
+      "relation": "DEFINES_SEGMENT",
+      "evidence_file": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "source": "COLLDB",
+      "target": "COLLEVNT",
+      "relation": "DEFINES_SEGMENT",
+      "evidence_file": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "source": "COLLEVNT",
+      "target": "COLLACCT",
+      "relation": "CHILD_OF",
+      "evidence_file": "legacy/ims/COLLDB.dbd"
+    },
+    {
+      "source": "COLLPSB",
+      "target": "COLLDB",
+      "relation": "ACCESSES_DBD",
+      "evidence_file": "legacy/ims/COLLPSB.psb"
+    },
+    {
+      "source": "PORTDB2",
+      "target": "PLAN:CUSTMNT",
+      "relation": "BINDS_PLAN",
+      "evidence_file": "legacy/jcl/DB2SETUP.jcl",
+      "line": 21
+    },
+    {
+      "source": "PLAN:CUSTMNT",
+      "target": "CUSTMNT",
+      "relation": "BOUND_TO_PROGRAM",
+      "evidence_file": "legacy/jcl/DB2SETUP.jcl",
+      "line": 21
+    },
+    {
+      "source": "PORTDB2",
+      "target": "PLAN:DEBTBRW",
+      "relation": "BINDS_PLAN",
+      "evidence_file": "legacy/jcl/DB2SETUP.jcl",
+      "line": 23
+    },
+    {
+      "source": "PLAN:DEBTBRW",
+      "target": "DEBTBRW",
+      "relation": "BOUND_TO_PROGRAM",
+      "evidence_file": "legacy/jcl/DB2SETUP.jcl",
+      "line": 23
+    },
+    {
+      "source": "CMNT",
+      "target": "CUSTMNT",
+      "relation": "INVOKES_PROGRAM",
+      "evidence_file": "specifications/dependencies.md"
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "DFHAID",
+      "relation": "INCLUDES_COPYBOOK",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 11
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CUSTSET",
+      "relation": "INCLUDES_COPYBOOK",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 12
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "SQLCA",
+      "relation": "SQL_INCLUDE",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 13
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CUSTHOST",
+      "relation": "SQL_INCLUDE",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 20
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CUSTSET",
+      "relation": "USES_MAPSET",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 53
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CUSTSET",
+      "relation": "USES_MAPSET",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 74
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "PORT.CUSTOMER",
+      "relation": "SQL_READ",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 195
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "PORT.CUSTOMER",
+      "relation": "SQL_INSERT",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 220
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "PORT.CUSTOMER",
+      "relation": "SQL_UPDATE",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 248
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "PORT.CUSTOMER",
+      "relation": "SQL_UPDATE",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 284
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "PORT.CARD_ACCOUNT",
+      "relation": "SQL_UPDATE",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 284
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CICS_SYNCPOINT",
+      "relation": "TRANSACTION_CONTROL",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 333
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "CICS_SYNCPOINT",
+      "relation": "TRANSACTION_CONTROL",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 342
+    },
+    {
+      "source": "CUSTMNT",
+      "target": "ABEND:CMRB",
+      "relation": "ABENDS_ON_ROLLBACK_FAIL",
+      "evidence_file": "legacy/cobol/CUSTMNT.cbl",
+      "line": 344
+    },
+    {
+      "source": "DBRW",
+      "target": "DEBTBRW",
+      "relation": "INVOKES_PROGRAM",
+      "evidence_file": "specifications/dependencies.md"
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "DFHAID",
+      "relation": "INCLUDES_COPYBOOK",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 5
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "DEBTSET",
+      "relation": "INCLUDES_COPYBOOK",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 6
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "COLLSEG",
+      "relation": "INCLUDES_COPYBOOK",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 8
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "SQLCA",
+      "relation": "SQL_INCLUDE",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 7
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "CUSTHOST",
+      "relation": "SQL_INCLUDE",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 14
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "CARDHOST",
+      "relation": "SQL_INCLUDE",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 15
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "PORT.CARD_ACCOUNT",
+      "relation": "SQL_READ",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 28
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "PORT.CUSTOMER",
+      "relation": "SQL_READ",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 28
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "DEBTSET",
+      "relation": "USES_MAPSET",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 79
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "DEBTSET",
+      "relation": "USES_MAPSET",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 100
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "COLLPSB",
+      "relation": "SCHEDULES_PSB",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 209
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "COLLACCT",
+      "relation": "READS_IMS_SEGMENT",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 218
+    },
+    {
+      "source": "DEBTBRW",
+      "target": "COLLEVNT",
+      "relation": "READS_IMS_SEGMENT",
+      "evidence_file": "legacy/cobol/DEBTBRW.cbl",
+      "line": 234
+    }
+  ]
+}

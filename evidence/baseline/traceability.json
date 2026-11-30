@@ -1,0 +1,434 @@
+{
+  "test_methods": [
+    "test_acceptance.Acceptance.test_B01_retirement_cancellation",
+    "test_acceptance.Acceptance.test_B02_version_boundary",
+    "test_acceptance.Acceptance.test_B03_rollback_abend",
+    "test_acceptance.Acceptance.test_B04_leap_day",
+    "test_acceptance.Acceptance.test_B05_ims_retry_current_position",
+    "test_acceptance.Acceptance.test_B06_invalid_history_key",
+    "test_acceptance.Acceptance.test_B07_inactive_customer",
+    "test_acceptance.Acceptance.test_B08_input_and_cursor_reset",
+    "test_acceptance.Acceptance.test_B09_fetch_error_precedence",
+    "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor",
+    "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment",
+    "test_acceptance.Acceptance.test_C01",
+    "test_acceptance.Acceptance.test_C02",
+    "test_acceptance.Acceptance.test_C03",
+    "test_acceptance.Acceptance.test_C04",
+    "test_acceptance.Acceptance.test_C05",
+    "test_acceptance.Acceptance.test_C06",
+    "test_acceptance.Acceptance.test_C07",
+    "test_acceptance.Acceptance.test_C08",
+    "test_acceptance.Acceptance.test_C09",
+    "test_acceptance.Acceptance.test_C10",
+    "test_acceptance.Acceptance.test_C11",
+    "test_acceptance.Acceptance.test_C12",
+    "test_acceptance.Acceptance.test_C13",
+    "test_acceptance.Acceptance.test_C14",
+    "test_acceptance.Acceptance.test_D01",
+    "test_acceptance.Acceptance.test_D02",
+    "test_acceptance.Acceptance.test_D03",
+    "test_acceptance.Acceptance.test_D04",
+    "test_acceptance.Acceptance.test_D05",
+    "test_acceptance.Acceptance.test_D06",
+    "test_acceptance.Acceptance.test_D07",
+    "test_acceptance.Acceptance.test_D08",
+    "test_acceptance.Acceptance.test_D09"
+  ],
+  "cases": [
+    {
+      "case": "C01",
+      "requirement": "Active read and retained version",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "READ-CUSTOMER"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C01"
+    },
+    {
+      "case": "C02",
+      "requirement": "Create, read back and preserve leading zeros",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "CREATE-CUSTOMER",
+        "REMEMBER-VERSION"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C02"
+    },
+    {
+      "case": "C03",
+      "requirement": "Duplicate ID and original row",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "CREATE-CUSTOMER",
+        "ROLLBACK-CHANGE"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C03"
+    },
+    {
+      "case": "C04",
+      "requirement": "Update contact and increment version",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "CHECK-CHANGE"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C04"
+    },
+    {
+      "case": "C05",
+      "requirement": "Reject update without read",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "REQUIRE-VERSION"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C05"
+    },
+    {
+      "case": "C06",
+      "requirement": "Stale update and token invalidation",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "CHECK-CHANGE"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C06"
+    },
+    {
+      "case": "C07",
+      "requirement": "Confirmation cancellation, retirement and ID reservation",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "REQUEST-DELETE",
+        "DELETE-CUSTOMER"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C07"
+    },
+    {
+      "case": "C08",
+      "requirement": "Retirement blocked by links",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DELETE-CUSTOMER"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C08"
+    },
+    {
+      "case": "C09",
+      "requirement": "Invalid ID, city, state, ZIP and phone",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "VALIDATE-CONTACT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C09"
+    },
+    {
+      "case": "C10",
+      "requirement": "Retired record hidden and preserved",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "READ-CUSTOMER",
+        "CLEAR-CONTACT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C10"
+    },
+    {
+      "case": "C11",
+      "requirement": "Maximum version protection",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER",
+        "REQUEST-DELETE"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C11"
+    },
+    {
+      "case": "C12",
+      "requirement": "Stale retirement after another terminal writes",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "REQUEST-DELETE",
+        "DELETE-CUSTOMER"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C12"
+    },
+    {
+      "case": "C13",
+      "requirement": "Closed-only link blocks retirement",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "DELETE-CUSTOMER"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C13"
+    },
+    {
+      "case": "C14",
+      "requirement": "Failed SQL and both uncertain commit outcomes",
+      "spec": "test-data/expected-results.md#customer-maintenance",
+      "functional_section": "CMNT",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "FAIL-WRITE",
+        "COMMIT-CHANGE",
+        "ROLLBACK-CHANGE"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_C14"
+    },
+    {
+      "case": "D01",
+      "requirement": "Ordered seven rows, amounts, bands, boundaries and end",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "START-ACCOUNT",
+        "FORMAT-ACCOUNT"
+      ],
+      "oracle": "test-data/expected-browse.csv",
+      "test": "test_acceptance.Acceptance.test_D01"
+    },
+    {
+      "case": "D02",
+      "requirement": "Event date and sequence ordering, future exclusion",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT",
+        "FORMAT-EVENT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D02"
+    },
+    {
+      "case": "D03",
+      "requirement": "Empty and missing roots",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-HISTORY",
+        "NO-MORE-EVENTS"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D03"
+    },
+    {
+      "case": "D04",
+      "requirement": "Six distinct eligibility exclusions",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "FIND-ACCOUNT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D04"
+    },
+    {
+      "case": "D05",
+      "requirement": "Maximum money scale and singleton history",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FORMAT-ACCOUNT",
+        "GET-NEXT-EVENT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D05"
+    },
+    {
+      "case": "D06",
+      "requirement": "Event advance within selected root",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT",
+        "FORMAT-EVENT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D06"
+    },
+    {
+      "case": "D07",
+      "requirement": "Reselect after payment and clear details",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "DISPATCH-REQUEST",
+        "FIND-ACCOUNT"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D07"
+    },
+    {
+      "case": "D08",
+      "requirement": "IMS schedule failure and retry",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "READ-HISTORY",
+        "REPORT-IMS"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D08"
+    },
+    {
+      "case": "D09",
+      "requirement": "OPEN, FETCH, CLOSE faults and retained anchors",
+      "spec": "test-data/expected-results.md#delinquency-and-history",
+      "functional_section": "DBRW",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FIND-ACCOUNT",
+        "REPORT-SQL"
+      ],
+      "oracle": "test-data/expected-results.md",
+      "test": "test_acceptance.Acceptance.test_D09"
+    }
+  ],
+  "supplemental": [
+    {
+      "test": "test_acceptance.Acceptance.test_B01_retirement_cancellation",
+      "requirement": "MAPFAIL, intervening AID, CLEAR and PF3",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "PROCESS-INPUT",
+        "DISPATCH-REQUEST"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B02_version_boundary",
+      "requirement": "Transition from version limit minus one",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "UPDATE-CUSTOMER"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B03_rollback_abend",
+      "requirement": "CMRB after rollback failure",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "ROLLBACK-CHANGE"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B04_leap_day",
+      "requirement": "Leap-day elapsed time and future-only history",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "FORMAT-ACCOUNT"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B05_ims_retry_current_position",
+      "requirement": "GU and GNP failures retain event anchor",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-HISTORY",
+        "GET-NEXT-EVENT"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B06_invalid_history_key",
+      "requirement": "Invalid zero sequence",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "GET-NEXT-EVENT"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B07_inactive_customer",
+      "requirement": "Inactive-customer exclusion",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B08_input_and_cursor_reset",
+      "requirement": "Invalid ID, mismatched account and CLEAR",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "PROCESS-INPUT",
+        "DISPATCH-REQUEST"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B09_fetch_error_precedence",
+      "requirement": "FETCH error survives CLOSE error",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "FIND-ACCOUNT"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B10_next_account_insert_below_anchor",
+      "requirement": "New lower key visible after restart",
+      "source": "legacy/cobol/DEBTBRW.cbl",
+      "paragraphs": [
+        "ELIGIBLE",
+        "START-ACCOUNT"
+      ]
+    },
+    {
+      "test": "test_acceptance.Acceptance.test_B11_lost_commit_acknowledgment",
+      "requirement": "Lost terminal acknowledgment after a committed change",
+      "source": "legacy/cobol/CUSTMNT.cbl",
+      "paragraphs": [
+        "MAIN-LOGIC",
+        "COMMIT-CHANGE"
+      ]
+    }
+  ]
+}

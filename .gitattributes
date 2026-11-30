@@ -1,0 +1,6 @@
+/README.md -text
+/docs/mainframe-integration.md -text
+/legacy/** -text
+/specifications/** -text
+/test-data/** -text
+/evidence/baseline/original/** -text

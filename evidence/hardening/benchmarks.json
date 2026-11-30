@@ -1,0 +1,34 @@
+{
+  "environment": "local Docker / PostgreSQL / FastAPI TestClient",
+  "network_latency_included": false,
+  "production_capacity_claim": false,
+  "benchmarks": {
+    "customer_read": {
+      "requests": 250,
+      "errors": 0,
+      "p50_ms": 15.797,
+      "p95_ms": 21.71,
+      "p99_ms": 27.312,
+      "max_ms": 28.81,
+      "requests_per_second": 60.81
+    },
+    "delinquency_browse": {
+      "requests": 250,
+      "errors": 0,
+      "p50_ms": 19.857,
+      "p95_ms": 30.639,
+      "p99_ms": 35.415,
+      "max_ms": 48.153,
+      "requests_per_second": 46.32
+    }
+  },
+  "concurrent_write": {
+    "responses": [
+      "RECORD CHANGED OR WAS RETIRED. READ IT AGAIN.",
+      "CUSTOMER UPDATED."
+    ],
+    "final_version": 8,
+    "final_phone": "5035550195",
+    "passed": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "mode": "python-simulation-with-source-sql",
+  "business_date": "1988-12-30",
+  "results": [
+    {
+      "transaction": "CMNT",
+      "session": "customer-1",
+      "message": "CUSTOMER FOUND.",
+      "fields": {
+        "customer_id": "10000001",
+        "full_name": "Nora Ellison",
+        "street": "18 Cedar Lane",
+        "city": "Fairview",
+        "state_cd": "OH",
+        "zip_code": "44022",
+        "phone": "2165550101"
+      },
+      "abend": "",
+      "ended": false,
+      "position": {
+        "customer_id": "10000001",
+        "version": 3,
+        "armed": false
+      }
+    },
+    {
+      "transaction": "DBRW",
+      "session": "browse-1",
+      "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+      "fields": {
+        "account_id": "20000001",
+        "customer_id": "10000001",
+        "full_name": "Nora Ellison",
+        "street": "18 Cedar Lane",
+        "city": "Fairview",
+        "state_cd": "OH",
+        "zip_code": "44022",
+        "phone": "2165550101",
+        "balance_usd": "2475.38",
+        "minimum_usd": "125.00",
+        "paid_usd": "124.99",
+        "due_date": "1988-12-29",
+        "business_date": "1988-12-30",
+        "days_late": 1,
+        "delinquency": "01-29 DAYS LATE",
+        "event_date": "1988-12-29",
+        "event_action": "CALL",
+        "event_outcome": "NO ANSWER",
+        "event_note": "No contact on first attempt"
+      },
+      "abend": "",
+      "ended": false,
+      "position": {
+        "account_id": "20000001",
+        "event_key": "1988122900000001"
+      }
+    },
+    {
+      "transaction": "DBRW",
+      "session": "browse-1",
+      "message": "PF5 SHOWS THE NEXT COLLECTION EVENT.",
+      "fields": {
+        "account_id": "20000001",
+        "customer_id": "10000001",
+        "full_name": "Nora Ellison",
+        "street": "18 Cedar Lane",
+        "city": "Fairview",
+        "state_cd": "OH",
+        "zip_code": "44022",
+        "phone": "2165550101",
+        "balance_usd": "2475.38",
+        "minimum_usd": "125.00",
+        "paid_usd": "124.99",
+        "due_date": "1988-12-29",
+        "business_date": "1988-12-30",
+        "days_late": 1,
+        "delinquency": "01-29 DAYS LATE",
+        "event_date": "1988-12-29",
+        "event_action": "LETTER",
+        "event_outcome": "NOTICE MAILED",
+        "event_note": "First reminder sent"
+      },
+      "abend": "",
+      "ended": false,
+      "position": {
+        "account_id": "20000001",
+        "event_key": "1988122900000002"
+      }
+    }
+  ]
+}

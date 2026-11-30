@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "expected_rows": {
+    "customer": 7,
+    "card_account": 13,
+    "collection_root": 6,
+    "collection_event": 8
+  },
+  "observed_rows": {
+    "customer": 7,
+    "card_account": 13,
+    "collection_root": 6,
+    "collection_event": 8
+  },
+  "maximum_balance": "99999999999.99",
+  "eligible_accounts": 7,
+  "baseline_integrity": "verified",
+  "additional_api_cost_usd": 0
+}
