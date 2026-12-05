@@ -80,7 +80,7 @@ with writes:
 with evidence:
     st.subheader("Run the original acceptance suite")
     st.write("These tests run here against the repository’s existing Python/SQLite reference "
-             "harness and fixture data. That harness uses SQL extracted from the COBOL source.")
+             "harness and fixture data. That harness uses SQL extracted from the COBOL CICS source.")
     if st.button("Run acceptance suite", type="primary"):
         report = acceptance()
         counts = report["counts"]
