@@ -54,3 +54,10 @@ Start with the [functional specifications](specifications/functional.md),
 [expected business results](test-data/expected-results.md). See the
 [integration notes](docs/mainframe-integration.md) for the site-specific
 work required before a real mainframe run.
+
+## Third-party MCP review
+
+[![M8ven MCP review](https://m8ven.ai/badge/mcp/mstempler-enterprise-legacy-modernization-engine-je929q?v=079f35dadd681b9dee0070f2dde7122c&variant=verified)](https://m8ven.ai/mcp/mstempler-enterprise-legacy-modernization-engine-je929q?s=readme)
+
+M8ven reviewed the MCP tool surface. This review is separate from the
+project's functional-equivalence tests and does not certify the migration.
